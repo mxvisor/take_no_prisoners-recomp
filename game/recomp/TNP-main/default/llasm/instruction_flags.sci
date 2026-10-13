@@ -1,0 +1,500 @@
+; instruction_flags.sci for TNP-main: <addr>,<to_set>,<to_clear>
+; to_set goes on the conditional jump that enters the region, to_clear on the
+; region start (SR_full_llasm.c walks a region backwards and demands every
+; flag any instruction inside it reads).
+loc_409EE2,0x08,0x00 ; jge 0x409F23
+loc_409F23,0x00,0x08 ; jne 0x409F8B
+
+
+; 0x40D3E6 needs FL_CARRY across a region boundary
+loc_40D3E4,0x01,0x00 ; je     0x40d3eb
+loc_40D3E6,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42E0D5 needs FL_ZERO across a region boundary
+loc_42E0A4,0x08,0x00 ; jle    0x42e0d5
+loc_42E0D5,0x00,0x08 ; mov    eax,esi
+
+
+; 0x42FF41 needs FL_CARRY across a region boundary
+loc_42FF23,0x01,0x00 ; jne    0x42ff41
+loc_42FF31,0x01,0x00 ; jne    0x42ff41
+loc_42FF41,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42FF75 needs FL_CARRY across a region boundary
+loc_42FF57,0x01,0x00 ; jne    0x42ff75
+loc_42FF65,0x01,0x00 ; jne    0x42ff75
+loc_42FF75,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x43E0D6 needs FL_CARRY across a region boundary
+loc_43E0B8,0x01,0x00 ; jne    0x43e0d6
+loc_43E0C6,0x01,0x00 ; jne    0x43e0d6
+loc_43E0D6,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x441601 needs FL_CARRY across a region boundary
+loc_4415E3,0x01,0x00 ; jne    0x441601
+loc_4415F1,0x01,0x00 ; jne    0x441601
+loc_441601,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x445974 needs FL_CARRY across a region boundary
+loc_445956,0x01,0x00 ; jne    0x445974
+loc_445964,0x01,0x00 ; jne    0x445974
+loc_445974,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x445AF2 needs FL_CARRY across a region boundary
+loc_445AD4,0x01,0x00 ; jne    0x445af2
+loc_445AE2,0x01,0x00 ; jne    0x445af2
+loc_445AF2,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x445C6A needs FL_CARRY across a region boundary
+loc_445C4C,0x01,0x00 ; jne    0x445c6a
+loc_445C5A,0x01,0x00 ; jne    0x445c6a
+loc_445C6A,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x449BDA needs FL_CARRY across a region boundary
+loc_449A3A,0x01,0x00 ; jne    0x449bda
+loc_449BDA,0x00,0x01 ; jae    0x449c34
+
+
+; 0x44CD68 needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44CD3D,0x38,0x00 ; jge    0x44cd68
+loc_44CD68,0x00,0x38 ; jle    0x44cd98
+
+
+; 0x44CDD6 needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44CDA3,0x38,0x00 ; jge    0x44cdd6
+loc_44CDD6,0x00,0x38 ; jle    0x44cf6c
+
+
+; 0x44CE61 needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44CE10,0x38,0x00 ; jge    0x44ce61
+loc_44CE61,0x00,0x38 ; jle    0x44ceb7
+
+
+; 0x44CF14 needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44CEC2,0x38,0x00 ; jge    0x44cf14
+loc_44CF14,0x00,0x38 ; jle    0x44cf6c
+
+
+; 0x44D2A1 needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44D29A,0x38,0x00 ; jge    0x44d2a1
+loc_44D2A1,0x00,0x38 ; jle    0x44d2b0
+
+
+; 0x44D2BC needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_44D2B5,0x38,0x00 ; jge    0x44d2bc
+loc_44D2BC,0x00,0x38 ; jle    0x44d2cb
+
+
+; 0x456279 needs FL_ZERO across a region boundary
+loc_4561AA,0x08,0x00 ; jmp    0x456279
+loc_456279,0x00,0x08 ; jne    0x4564cb
+
+
+; 0x4586F4 needs FL_CARRY across a region boundary
+loc_4586D6,0x01,0x00 ; jne    0x4586f4
+loc_4586E4,0x01,0x00 ; jne    0x4586f4
+loc_4586F4,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x458D30 needs FL_ZERO across a region boundary
+loc_458CEF,0x08,0x00 ; jmp    0x458d30
+loc_458D30,0x00,0x08 ; je     0x458d42
+
+
+; 0x46F783 needs FL_CARRY across a region boundary
+loc_46F765,0x01,0x00 ; jne    0x46f783
+loc_46F773,0x01,0x00 ; jne    0x46f783
+loc_46F783,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x46F850 needs FL_CARRY across a region boundary
+loc_46F832,0x01,0x00 ; jne    0x46f850
+loc_46F840,0x01,0x00 ; jne    0x46f850
+loc_46F850,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x470401 needs FL_CARRY across a region boundary
+loc_4703E3,0x01,0x00 ; jne    0x470401
+loc_4703F1,0x01,0x00 ; jne    0x470401
+loc_470401,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x493A20 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_493AC2,0x30,0x00 ; jl     0x493a20
+loc_493A20,0x00,0x30 ; mov    eax,ds:0x6b73c0
+
+
+; 0x4A1142 needs FL_CARRY across a region boundary
+loc_4A1124,0x01,0x00 ; jne    0x4a1142
+loc_4A1132,0x01,0x00 ; jne    0x4a1142
+loc_4A1142,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x4AE79D needs FL_ZERO across a region boundary
+loc_4AE74F,0x08,0x00 ; je     0x4ae767
+loc_4AE79D,0x00,0x08 ; push   edx
+
+
+; 0x4AE7E5 needs FL_CARRY | FL_ZERO across a region boundary
+loc_4AE7B6,0x09,0x00 ; jae    0x4ae7e5
+loc_4AE7E5,0x00,0x09 ; ja     0x4ae81f
+
+
+; 0x4AED8D needs FL_ZERO across a region boundary
+loc_4AED0F,0x08,0x00 ; jne    0x4aeced
+loc_4AED8D,0x00,0x08 ; push   edx
+
+
+; 0x4AEDD3 needs FL_CARRY | FL_ZERO across a region boundary
+loc_4AEDA6,0x09,0x00 ; jae    0x4aedd3
+loc_4AEDD3,0x00,0x09 ; ja     0x4aee0f
+
+
+; 0x4AF611 needs FL_ZERO across a region boundary
+loc_4AF606,0x08,0x00 ; je     0x4af6a9
+loc_4AF611,0x00,0x08 ; je     0x4af6a5
+
+
+; 0x4AF82A needs FL_CARRY across a region boundary
+loc_4AF828,0x01,0x00 ; je     0x4af7fc
+loc_4AF82A,0x00,0x01 ; sbb    al,al
+
+
+; 0x4AF862 needs FL_CARRY across a region boundary
+loc_4AF860,0x01,0x00 ; je     0x4af83c
+loc_4AF862,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4B4787 needs FL_ZERO across a region boundary
+loc_4B477B,0x08,0x00 ; jge    0x4b4787
+loc_4B4787,0x00,0x08 ; jne    0x4b4796
+
+
+; 0x4B53C0 needs FL_CARRY across a region boundary
+loc_4B53B0,0x01,0x00 ; jae    0x4b53c0
+loc_4B53C0,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4B560D needs FL_CARRY across a region boundary
+loc_4B55F0,0x01,0x00 ; jbe    0x4b560d
+loc_4B560D,0x00,0x01 ; jae    0x4b567f
+
+
+; 0x4B562F needs FL_ZERO across a region boundary
+loc_4B5621,0x08,0x00 ; jae    0x4b562f
+loc_4B562F,0x00,0x08 ; jne    0x4b567f
+
+
+; 0x4BADF6 needs FL_ZERO across a region boundary
+loc_4BADAF,0x08,0x00 ; jmp    0x4badf6
+loc_4BADF6,0x00,0x08 ; je     0x4bae04
+
+
+; 0x4BC053 needs FL_CARRY across a region boundary
+loc_4BC035,0x01,0x00 ; jne    0x4bc053
+loc_4BC043,0x01,0x00 ; jne    0x4bc053
+loc_4BC053,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4BCC03 needs FL_CARRY across a region boundary
+loc_4BCBD9,0x01,0x00 ; jl     0x4bcc03
+loc_4BCC03,0x00,0x01 ; jb     0x4bcc3f
+
+
+; 0x4BDC48 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_4BDBBD,0x30,0x00 ; jle    0x4bdc48
+loc_4BDC48,0x00,0x30 ; jge    0x4bdc89
+
+
+; 0x4BF041 needs FL_ZERO across a region boundary
+loc_4BF022,0x08,0x00 ; jbe    0x4bf041
+loc_4BF041,0x00,0x08 ; je     0x4bf06a
+
+
+; 0x4C07F6 needs FL_ZERO across a region boundary
+loc_4C07D7,0x08,0x00 ; jbe    0x4c07f6
+loc_4C07F6,0x00,0x08 ; je     0x4c0820
+
+
+; 0x4C3018 needs FL_ZERO across a region boundary
+loc_4C300F,0x08,0x00 ; jge    0x4c3018
+loc_4C3018,0x00,0x08 ; jne    0x4c3026
+
+
+; 0x4DC6B8 needs FL_SIGN | FL_OVERFLOW across a region boundary
+loc_4DC6A8,0x30,0x00 ; jle    0x4dc6b8
+loc_4DC6B8,0x00,0x30 ; jge    0x4dc6c5
+
+
+; 0x4DCCEB needs FL_CARRY across a region boundary
+loc_4DCCE0,0x01,0x00 ; jne    0x4dcceb
+loc_4DCCEB,0x00,0x01 ; mov    ecx,0xffffffff
+
+
+; 0x4DCD2D needs FL_CARRY across a region boundary
+loc_4DCD22,0x01,0x00 ; jne    0x4dcd2d
+loc_4DCD2D,0x00,0x01 ; mov    ecx,0xffffffff
+
+
+; 0x4DD963 needs FL_CARRY across a region boundary
+loc_4DD943,0x01,0x00 ; jne    0x4dd963
+loc_4DD953,0x01,0x00 ; jne    0x4dd963
+loc_4DD963,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4DDC20 needs FL_CARRY across a region boundary
+loc_4DDC00,0x01,0x00 ; jne    0x4ddc20
+loc_4DDC10,0x01,0x00 ; jne    0x4ddc20
+loc_4DDC20,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4DDD2D needs FL_CARRY across a region boundary
+loc_4DDD0F,0x01,0x00 ; jne    0x4ddd2d
+loc_4DDD1D,0x01,0x00 ; jne    0x4ddd2d
+loc_4DDD2D,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4DDD65 needs FL_CARRY across a region boundary
+loc_4DDD47,0x01,0x00 ; jne    0x4ddd65
+loc_4DDD55,0x01,0x00 ; jne    0x4ddd65
+loc_4DDD65,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4E0ADE needs FL_CARRY across a region boundary
+loc_4E0AC0,0x01,0x00 ; jne    0x4e0ade
+loc_4E0ACE,0x01,0x00 ; jne    0x4e0ade
+loc_4E0ADE,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x4E0B12 needs FL_CARRY across a region boundary
+loc_4E0AF4,0x01,0x00 ; jne    0x4e0b12
+loc_4E0B02,0x01,0x00 ; jne    0x4e0b12
+loc_4E0B12,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x406FED needs FL_CARRY across a region boundary
+loc_406FEB,0x01,0x00 ; je     0x406ff2
+loc_406FED,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x407046 needs FL_CARRY across a region boundary
+loc_407044,0x01,0x00 ; je     0x40704b
+loc_407046,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4071A5 needs FL_CARRY across a region boundary
+loc_4071A3,0x01,0x00 ; je     0x4071aa
+loc_4071A5,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x407202 needs FL_CARRY across a region boundary
+loc_407200,0x01,0x00 ; je     0x407207
+loc_407202,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x40725B needs FL_CARRY across a region boundary
+loc_407259,0x01,0x00 ; je     0x407260
+loc_40725B,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x410C6E needs FL_CARRY across a region boundary
+loc_410C6C,0x01,0x00 ; je     0x410c73
+loc_410C6E,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x41263B needs FL_CARRY across a region boundary
+loc_412639,0x01,0x00 ; je     0x412640
+loc_41263B,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x412694 needs FL_CARRY across a region boundary
+loc_412692,0x01,0x00 ; je     0x412699
+loc_412694,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x412737 needs FL_CARRY across a region boundary
+loc_412735,0x01,0x00 ; je     0x41273c
+loc_412737,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x412794 needs FL_CARRY across a region boundary
+loc_412792,0x01,0x00 ; je     0x412799
+loc_412794,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4127ED needs FL_CARRY across a region boundary
+loc_4127EB,0x01,0x00 ; je     0x4127f2
+loc_4127ED,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x454725 needs FL_CARRY across a region boundary
+loc_454707,0x01,0x00 ; jne    0x454725
+loc_454715,0x01,0x00 ; jne    0x454725
+loc_454725,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x45994F needs FL_CARRY across a region boundary
+loc_45992F,0x01,0x00 ; jne    0x45994f
+loc_45993F,0x01,0x00 ; jne    0x45994f
+loc_45994F,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4599C8 needs FL_CARRY across a region boundary
+loc_4599A8,0x01,0x00 ; jne    0x4599c8
+loc_4599B8,0x01,0x00 ; jne    0x4599c8
+loc_4599C8,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x471292 needs FL_CARRY across a region boundary
+loc_471274,0x01,0x00 ; jne    0x471292
+loc_471282,0x01,0x00 ; jne    0x471292
+loc_471292,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x4715FB needs FL_CARRY across a region boundary
+loc_4715DD,0x01,0x00 ; jne    0x4715fb
+loc_4715EB,0x01,0x00 ; jne    0x4715fb
+loc_4715FB,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x471638 needs FL_CARRY across a region boundary
+loc_47161A,0x01,0x00 ; jne    0x471638
+loc_471628,0x01,0x00 ; jne    0x471638
+loc_471638,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x47F8C3 needs FL_ZERO across a region boundary
+loc_47F8C1,0x08,0x00 ; jne    0x47f8ca
+loc_47F8C3,0x00,0x08 ; mov    eax,0x4
+
+
+; 0x476ED5 needs FL_CARRY across a region boundary
+loc_476EB7,0x01,0x00 ; jne    0x476ed5
+loc_476EC5,0x01,0x00 ; jne    0x476ed5
+loc_476ED5,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4B3852 needs FL_CARRY across a region boundary
+loc_4B3834,0x01,0x00 ; jne    0x4b3852
+loc_4B3842,0x01,0x00 ; jne    0x4b3852
+loc_4B3852,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4B9F23 needs FL_CARRY across a region boundary
+loc_4B9F0D,0x01,0x00 ; jne    0x4b9f23
+loc_4B9F23,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x41925A needs FL_ZERO | FL_SIGN | FL_OVERFLOW across a region boundary
+loc_419244,0x38,0x00 ; jge    0x41925a
+loc_41925A,0x00,0x38 ; jle    0x41928d
+
+
+; 0x42D1B5 needs FL_CARRY across a region boundary
+loc_42D197,0x01,0x00 ; jne    0x42d1b5
+loc_42D1A5,0x01,0x00 ; jne    0x42d1b5
+loc_42D1B5,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42D2B7 needs FL_CARRY across a region boundary
+loc_42D299,0x01,0x00 ; jne    0x42d2b7
+loc_42D2A7,0x01,0x00 ; jne    0x42d2b7
+loc_42D2B7,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42D31B needs FL_CARRY across a region boundary
+loc_42D2FD,0x01,0x00 ; jne    0x42d31b
+loc_42D30B,0x01,0x00 ; jne    0x42d31b
+loc_42D31B,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42D36F needs FL_CARRY across a region boundary
+loc_42D351,0x01,0x00 ; jne    0x42d36f
+loc_42D35F,0x01,0x00 ; jne    0x42d36f
+loc_42D36F,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42D3C3 needs FL_CARRY across a region boundary
+loc_42D3A5,0x01,0x00 ; jne    0x42d3c3
+loc_42D3B3,0x01,0x00 ; jne    0x42d3c3
+loc_42D3C3,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x42D417 needs FL_CARRY across a region boundary
+loc_42D3F9,0x01,0x00 ; jne    0x42d417
+loc_42D407,0x01,0x00 ; jne    0x42d417
+loc_42D417,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x459DEF needs FL_CARRY across a region boundary
+loc_459DD1,0x01,0x00 ; jne    0x459def
+loc_459DDF,0x01,0x00 ; jne    0x459def
+loc_459DEF,0x00,0x01 ; sbb    ecx,ecx
+
+
+; 0x46315F needs FL_CARRY across a region boundary
+loc_46313F,0x01,0x00 ; jne    0x46315f
+loc_46314F,0x01,0x00 ; jne    0x46315f
+loc_46315F,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x463198 needs FL_CARRY across a region boundary
+loc_463178,0x01,0x00 ; jne    0x463198
+loc_463188,0x01,0x00 ; jne    0x463198
+loc_463198,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x47071B needs FL_CARRY across a region boundary
+loc_4706FB,0x01,0x00 ; jne    0x47071b
+loc_47070B,0x01,0x00 ; jne    0x47071b
+loc_47071B,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x470757 needs FL_CARRY across a region boundary
+loc_470737,0x01,0x00 ; jne    0x470757
+loc_470747,0x01,0x00 ; jne    0x470757
+loc_470757,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x470ABE needs FL_CARRY across a region boundary
+loc_470AA0,0x01,0x00 ; jne    0x470abe
+loc_470AAE,0x01,0x00 ; jne    0x470abe
+loc_470ABE,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x482220 needs FL_CARRY across a region boundary
+loc_482202,0x01,0x00 ; jne    0x482220
+loc_482210,0x01,0x00 ; jne    0x482220
+loc_482220,0x00,0x01 ; sbb    eax,eax
+
+
+; 0x4775B0 needs FL_CARRY across a region boundary
+loc_477592,0x01,0x00 ; jne    0x4775b0
+loc_4775A0,0x01,0x00 ; jne    0x4775b0
+loc_4775B0,0x00,0x01 ; sbb    eax,eax
+
+
+; the instruction before a region start that falls into it has to produce the flags
+; the region reads (the branch entries above only cover the jumps into it)
+loc_409F20,0x08,0x00 ; cmp    edi,0xa -> 0x409F23
+loc_42E0D3,0x08,0x00 ; cmp    ebp,esi -> 0x42E0D5
+loc_456276,0x08,0x00 ; test   ah,0x41 -> 0x456279
+loc_458D2D,0x08,0x00 ; test   ah,0x1 -> 0x458D30
+loc_493A1E,0x30,0x00 ; test   esi,esi -> 0x493A20
+loc_4B53BE,0x01,0x00 ; cmp    ecx,eax -> 0x4B53C0
+loc_4B562D,0x08,0x00 ; cmp    edx,ecx -> 0x4B562F
+loc_4BADF3,0x08,0x00 ; cmp    bl,0x30 -> 0x4BADF6
+loc_4BCC01,0x01,0x00 ; cmp    edi,eax -> 0x4BCC03
+loc_4BF03F,0x08,0x00 ; test   ebp,ebp -> 0x4BF041
+loc_4C07F4,0x08,0x00 ; test   edi,edi -> 0x4C07F6
+loc_4DC6B6,0x30,0x00 ; test   eax,eax -> 0x4DC6B8
+loc_4DCCE9,0x01,0x00 ; je     0x4dcd36 -> 0x4DCCEB
+loc_4DCD2B,0x01,0x00 ; je     0x4dcd36 -> 0x4DCD2D

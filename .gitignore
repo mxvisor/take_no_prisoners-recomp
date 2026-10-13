@@ -1,0 +1,33 @@
+# Всё, что создаётся сборкой — одним каталогом, а не списком имён файлов.
+# rm -rf build = чистая сборка; run/ живёт отдельно, чтобы clean не стёр
+# сохранения и лог.
+/build/
+/run/
+.sconsign.dblite
+
+# ISO-образ диска и оригинальный EXE — не в репозитории
+/*.EXE
+/*.exe
+/*.iso
+tools/*.iso
+
+# игровые данные — ../program_files и ../iso (вне репозитория);
+# паттерн нужен, если каталог вдруг положат внутрь
+program_files
+tnp.exe
+TNP.VPK
+
+# снимки и состояние прогонов
+tools/shots/
+tools/shots-sdl/
+tools/shots-wine/
+tools/dosbox-overlay/
+tools/dosbox-tnp.conf
+
+# Android: локальный путь SDK; всё генерируемое (нативные .so, игровые данные,
+# результат gradle) лежит в /build/ и уже игнорируется.
+/android/local.properties
+
+# SR-SDK — сабмодуль (см. .gitmodules), SR — сабмодуль SR-SDK; gitlink
+# отслеживается. Старый сабмодуль SR со своими SR/port/ и llasm*.py
+# перенесён в ../SR.old.
