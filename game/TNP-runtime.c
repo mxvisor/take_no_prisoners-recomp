@@ -305,8 +305,8 @@ static int watch_next;
  * that ISR can trigger SR_CheckTimer again before the outer call returns.
  * Matches Albion's Game_TimerRunning guard (Albion-timer.c). */
 static int guest_timer_isr_running;
-/* Bounds of the recompiled code's executable mapping (fixed at link time via
- * -Ttext-segment,0x10000000). Not every value that ends up in
+/* Bounds of the recompiled code's executable mapping (found at start-up,
+ * init_guest_code_bounds: the image is position-independent). Not every value that ends up in
  * interrupt_vectors[] is a proc address the game intends to be called as
  * translated code: WATCOM's startup installs placeholder vectors (seen as
  * low, sub-0x1000 values for INT 08h before the game's real handler is
@@ -2533,8 +2533,8 @@ int TNP_RuntimeInit(void)
     tnp_heap_flag = 2;
     dosmem_init();
 
-    /* Default DTA before any AH=1Ah: a host buffer inside the 32-bit text
-     * mapping (-no-pie -Ttext-segment,0x10000000), so guest_pointer works. */
+    /* Default DTA before any AH=1Ah: a host buffer of the image, so that
+     * guest_address (offset from pointer_offset) gives it a guest address. */
     dta_addr = guest_address(tnp_dta_default);
     find_count = 0;
     find_next = 0;
