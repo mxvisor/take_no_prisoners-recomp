@@ -4,10 +4,8 @@ OUTER := $(abspath $(TOP)/..)
 DIST := $(TOP)/build/dist
 RELEASE := $(TOP)/game/release
 PORTABLE_DATA := $(DIST)/portable
-# TODO(TNP): у Take No Prisoners нет cue-листа — TNP.iso собран из TNP.mdf/mds
-# (mdf2iso.py), аудиодорожки остались внутри образа. Нужен свой скрипт
-# раскладки диска (эталон — tools/md_portable_cd.py у Mass Destruction),
-# после него здесь появится настоящий CUE.
+# cue-лист диска: если его нет, portable_cd.py делает его из image= (TNP.mds)
+# через SR-SDK/tools/image/image.py.
 CUE := $(OUTER)/TNP.cue
 GAME_DATA := $(OUTER)/program_files
 ANDROID_SDK := $(shell sed -n 's/^sdk.dir=//p' $(TOP)/android/local.properties)
@@ -67,9 +65,6 @@ regen-llasm: gen
 # port plays.  Needs python3 + ffmpeg.  Built once; delete build/dist/portable
 # to rebuild it.
 #
-# TODO(TNP): этот шаг у Mass Destruction делает tools/md_portable_cd.py;
-# для Take No Prisoners скрипта ещё нет, и CUE выше фиктивный — target упадёт
-# на "CD image not found", что и ожидается, пока раскладка диска не описана.
 portable-data:
 	@if [ -f "$(PORTABLE_DATA)/tnp.exe" ]; then \
 		echo "==> Portable data: $(PORTABLE_DATA)"; \
