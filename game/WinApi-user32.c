@@ -50,6 +50,7 @@
 #include "CLIB.h"
 #include "WinApi-kernel32.h"
 #endif
+#include "WinApi-dinput.h"
 
 #define eprintf(...) fprintf(stderr,__VA_ARGS__)
 
@@ -1070,13 +1071,12 @@ static int find_event(SDL_Event *event, int remove, int wait)
         keep_event = 0;
         switch (event->type)
         {
-        case SDL_KEYDOWN:
-        case SDL_KEYUP:
-            // key events
-            if (!virtual_keyboard_state)
-            {
-                keep_event = 1;
-            }
+            case SDL_KEYDOWN:
+            case SDL_KEYUP:
+                // key events: the menu reads keys via SR_checkch (BIOS queue,
+                // fed by Game_Event_Loop) and in-game via DirectInput; the
+                // Win32 message pump must not deliver them too, or every
+                // press reaches the game twice.
             keyboard_mods = event->key.keysym.mod;
             {
                 int modvalue;

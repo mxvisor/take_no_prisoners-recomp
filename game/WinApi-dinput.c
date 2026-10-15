@@ -127,7 +127,7 @@ typedef struct { uint8_t dik; uint8_t down; uint32_t time; } key_event;
 static key_event key_queue[KEY_QUEUE_SIZE];
 static unsigned key_head, key_tail;
 static uint32_t key_sequence;
-static SDL_mutex *key_mutex;
+SDL_mutex *key_mutex;
 
 static int SDLCALL key_event_watch(void *userdata, SDL_Event *event)
 {
@@ -488,6 +488,14 @@ uint32_t CCALL IDirectInputDevice_Unacquire_c(uint32_t a0)
 {
     if (input_debug()) fprintf(stderr, "[dinput %08x Unacquire]\n", a0);
     return DI_OK;
+}
+
+/* Whether the DirectInput keyboard device has been created (key_mutex != NULL).
+ * Used by main.c and WinApi-user32.c to skip SDL keyboard events when
+ * DirectInput owns the keyboard, matching Ignition's !ign_is_dd_active() bypass. */
+uint32_t CCALL tnp_is_dinput_active(void)
+{
+    return (key_mutex != NULL) ? 1 : 0;
 }
 
 uint32_t CCALL IDirectInputDevice_GetDeviceState_c(uint32_t a0, uint32_t a1, uint32_t a2)

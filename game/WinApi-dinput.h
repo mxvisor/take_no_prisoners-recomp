@@ -34,6 +34,7 @@ uint32_t CCALL IDirectInputDevice_Initialize_c(uint32_t a0, uint32_t a1, uint32_
 
 extern uint32_t IDirectInputVtbl_asm2c;
 extern uint32_t IDirectInputDeviceVtbl_asm2c;
+uint32_t CCALL tnp_is_dinput_active(void);
 #ifdef __cplusplus
 }
 #endif
