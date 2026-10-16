@@ -32,13 +32,16 @@
 
 /* the game's name in the port's messages */
 #define GAME_NAME "Take No Prisoners"
-/* the port's environment variables: GAME_ENV("DATA_DIR") is $TNP_DATA_DIR
+/* the port's environment variables: GAME_ENV("DATA_DIR") is $GAME_DATA_DIR
  * (main.c and TNP-*.c still read the TNP_ names of the runtime this port
  * started from; they are renamed in one step) */
 #define GAME_ENV(name) "TNP_" name
 
 /* a directory on the CD that tells a copy of the disc from an installed game */
 #define GAME_CD_MARKER "AVIS"
+
+/* files that tell the game directory */
+#define GAME_DATA_MARKERS "TANK.RES", "TANK.INI", "TNP.VPK", "tnp.cfg"
 
 /* the Win32 layer (SR-SDK runtime/win32/winapi): the game reads its keys through
  * the BIOS queue and DirectInput, so the message pump must not deliver them too;

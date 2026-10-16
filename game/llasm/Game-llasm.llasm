@@ -53,7 +53,7 @@ endp ; end procedure RunProcECX
 ; address goes in a scratch temp, not in eax -- byte-for-byte the same sequence
 ; SR emits for the game's own `iretd` sites (loc_107C3, loc_5405E, loc_688EC,
 ; loc_688F3).
-proc tnp_null_isr global c_tnp_null_isr
+proc game_null_isr global c_game_null_isr
 
         add tmpadr, esp, 8
         load tmp1, tmpadr, 4
@@ -63,7 +63,7 @@ proc tnp_null_isr global c_tnp_null_isr
         add esp, esp, 8
         tcall tmp1
 
-endp ; end procedure tnp_null_isr
+endp ; end procedure game_null_isr
 
 ; Stands in for the three-byte `int N / ret` stub of WATCOM's int386().
 ; loc_74928 dispatches a software interrupt by loading the caller's register
@@ -71,18 +71,18 @@ endp ; end procedure tnp_null_isr
 ; indexed base + N*3. SR has to leave that table as raw data -- translating
 ; `int N` into a call to x86_int would destroy the three-byte stride every
 ; index depends on -- so returning into it would jump straight into data.
-; instruction_replacements.sci rewrites loc_74928 to stash N in tnp_int86_no and
+; instruction_replacements.sci rewrites loc_74928 to stash N in game_int86_no and
 ; push this proc's address instead of &stub[N]. The stack effect is the stub's:
 ; x86_int cleans up after itself, so the final pop-and-tail-call lands on
 ; int386's continuation exactly as the real `ret` would have.
-extern tnp_int86_no
+extern game_int86_no
 
-proc tnp_int86_thunk public
+proc game_int86_thunk public
 
-        load tmp1, tnp_int86_no, 4
+        load tmp1, game_int86_no, 4
         call x86_int $, tmp1
 
         POP tmp1
         tcall tmp1
 
-endp ; end procedure tnp_int86_thunk
+endp ; end procedure game_int86_thunk

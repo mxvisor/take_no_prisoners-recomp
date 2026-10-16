@@ -103,43 +103,43 @@ uint32_t CCALL GetModuleFileNameA_c(uint32_t a0, uint32_t a1, uint32_t a2)
     return (uint32_t)length;
 }
 
-static char *tnp_command_line;
-static int tnp_argc;
-static char **tnp_argv;
+static char *game_command_line;
+static int game_argc;
+static char **game_argv;
 
 /* main.c hands over the port's arguments (its own options already taken out);
  * the game reads its switches (-nointro, -nosound, -windowed, +map ...) from
  * the command line the CRT gets here. */
 void Winapi_SetCommandLine(int argc, char *argv[])
 {
-    tnp_argc = argc;
-    tnp_argv = argv;
+    game_argc = argc;
+    game_argv = argv;
 }
 
 uint32_t CCALL GetCommandLineA_c(void)
 {
-    if (tnp_command_line == NULL)
+    if (game_command_line == NULL)
     {
         static const char program[] = "\"tnp.exe\"";
         size_t length = sizeof(program);
         int index;
         char *text;
 
-        for (index = 1; index < tnp_argc; index++) length += strlen(tnp_argv[index]) + 3;
-        tnp_command_line = (char *)x86_malloc((unsigned int)length);
-        if (tnp_command_line == NULL) return 0;
+        for (index = 1; index < game_argc; index++) length += strlen(game_argv[index]) + 3;
+        game_command_line = (char *)x86_malloc((unsigned int)length);
+        if (game_command_line == NULL) return 0;
 
-        text = tnp_command_line;
+        text = game_command_line;
         strcpy(text, program);
-        for (index = 1; index < tnp_argc; index++)
+        for (index = 1; index < game_argc; index++)
         {
             /* the CRT splits at blanks; quote an argument that has one */
-            int quote = (strchr(tnp_argv[index], ' ') != NULL) || (strchr(tnp_argv[index], '\t') != NULL);
+            int quote = (strchr(game_argv[index], ' ') != NULL) || (strchr(game_argv[index], '\t') != NULL);
             text += strlen(text);
-            sprintf(text, quote ? " \"%s\"" : " %s", tnp_argv[index]);
+            sprintf(text, quote ? " \"%s\"" : " %s", game_argv[index]);
         }
     }
-    return GUEST_ADDR(tnp_command_line);
+    return GUEST_ADDR(game_command_line);
 }
 
 uint32_t CCALL GetStartupInfoA_c(uint32_t a0)
@@ -163,9 +163,9 @@ uint32_t CCALL LoadLibraryA_c(uint32_t a0)
     return 0x00060000u;
 }
 
-struct tnp_proc { const char *name; void (*proc)(void); };
+struct game_proc { const char *name; void (*proc)(void); };
 
-static const struct tnp_proc tnp_proc_table[] = {
+static const struct game_proc game_proc_table[] = {
     { "MessageBoxA", MessageBoxA_asm2c },
 };
 
@@ -176,11 +176,11 @@ uint32_t CCALL GetProcAddress_c(uint32_t a0, uint32_t a1)
     (void)a0;
     if (a1 == 0) return 0;
     name = (const char *)GUEST_MEM(a1);
-    for (unsigned int i = 0; i < sizeof(tnp_proc_table) / sizeof(tnp_proc_table[0]); i++)
+    for (unsigned int i = 0; i < sizeof(game_proc_table) / sizeof(game_proc_table[0]); i++)
     {
-        if (strcmp(name, tnp_proc_table[i].name) == 0)
+        if (strcmp(name, game_proc_table[i].name) == 0)
         {
-            return GUEST_ADDR((void *)tnp_proc_table[i].proc);
+            return GUEST_ADDR((void *)game_proc_table[i].proc);
         }
     }
     return 0;
@@ -188,12 +188,12 @@ uint32_t CCALL GetProcAddress_c(uint32_t a0, uint32_t a1)
 
 /* ------------------------------------------------------------- exceptions */
 
-static uint32_t tnp_prev_filter;
+static uint32_t game_prev_filter;
 
 uint32_t CCALL SetUnhandledExceptionFilter_c(uint32_t a0)
 {
-    uint32_t old = tnp_prev_filter;
-    tnp_prev_filter = a0;
+    uint32_t old = game_prev_filter;
+    game_prev_filter = a0;
     return old;
 }
 
@@ -205,37 +205,37 @@ uint32_t CCALL UnhandledExceptionFilter_c(uint32_t a0)
 
 /* -------------------------------------------------------------- heap/alloc */
 
-#define TNP_HEAP_MAGIC  0x544e5048u
-#define TNP_HEAP_ZERO   0x00000008u
+#define GAME_HEAP_MAGIC  0x544e5048u
+#define GAME_HEAP_ZERO   0x00000008u
 
-typedef struct { uint32_t magic; uint32_t size; } tnp_alloc_hdr;
+typedef struct { uint32_t magic; uint32_t size; } game_alloc_hdr;
 
-static int tnp_heaps[8];
+static int game_heaps[8];
 
-static uint32_t tnp_alloc(uint32_t flags, uint32_t size)
+static uint32_t game_alloc(uint32_t flags, uint32_t size)
 {
     uint32_t alloc_size = size;
     if (alloc_size == 0) alloc_size = 1;
-    tnp_alloc_hdr *block = (tnp_alloc_hdr *)x86_malloc(alloc_size + sizeof(tnp_alloc_hdr));
-    if (block == NULL) { fprintf(stderr, "[tnp_alloc FAIL size=%x]\n", size); return 0; }
+    game_alloc_hdr *block = (game_alloc_hdr *)x86_malloc(alloc_size + sizeof(game_alloc_hdr));
+    if (block == NULL) { fprintf(stderr, "[game_alloc FAIL size=%x]\n", size); return 0; }
     /* Always zeroed: Windows hands out fresh zero pages for most early allocations
        and the game's C++ code (e.g. the display mode list) relies on that. */
     (void)flags;
     memset(block + 1, 0, alloc_size);
-    block->magic = TNP_HEAP_MAGIC;
+    block->magic = GAME_HEAP_MAGIC;
     block->size = size;
     return GUEST_ADDR(block + 1);
 }
 
-static int tnp_release(uint32_t address)
+static int game_release(uint32_t address)
 {
-    tnp_alloc_hdr *block;
+    game_alloc_hdr *block;
     if (address == 0) return 1;
     void *host = GUEST_MEM(address);
-    block = (tnp_alloc_hdr *)((char *)host - sizeof(tnp_alloc_hdr));
+    block = (game_alloc_hdr *)((char *)host - sizeof(game_alloc_hdr));
     /* Basic sanity check */
     if ((uintptr_t)block < 0x1000) return 0;
-    if (block->magic != TNP_HEAP_MAGIC) return 0;
+    if (block->magic != GAME_HEAP_MAGIC) return 0;
     block->magic = 0;
     x86_free(block);
     return 1;
@@ -246,7 +246,7 @@ uint32_t CCALL HeapCreate_c(uint32_t a0, uint32_t a1, uint32_t a2)
     (void)a0; (void)a1; (void)a2;
     for (int i = 0; i < 8; i++)
     {
-        if (!tnp_heaps[i]) { tnp_heaps[i] = 1; return 0x70000000u + (uint32_t)i; }
+        if (!game_heaps[i]) { game_heaps[i] = 1; return 0x70000000u + (uint32_t)i; }
     }
     return 0;
 }
@@ -261,7 +261,7 @@ uint32_t CCALL HeapAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     uint32_t r;
     (void)a0;
-    r = tnp_alloc(a1, a2);
+    r = game_alloc(a1, a2);
     return r;
 }
 
@@ -269,7 +269,7 @@ uint32_t CCALL HeapFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
     uint32_t r;
     (void)a0; (void)a1;
-    r = (uint32_t)tnp_release(a2);
+    r = (uint32_t)game_release(a2);
     if (r == 0)
     {
         fprintf(stderr, "[HeapFree FAIL h=%x p=%x] pool_head=%08x base=%08x end=%08x\n",
@@ -283,29 +283,29 @@ uint32_t CCALL HeapFree_c(uint32_t a0, uint32_t a1, uint32_t a2)
 
 uint32_t CCALL HeapSize_c(uint32_t a0, uint32_t a1, uint32_t a2)
 {
-    tnp_alloc_hdr *block;
+    game_alloc_hdr *block;
     (void)a0; (void)a1;
     if (a2 == 0) return (uint32_t)-1;
-    block = (tnp_alloc_hdr *)GUEST_MEM(a2) - 1;
-    if (block->magic != TNP_HEAP_MAGIC) { fprintf(stderr, "[HeapSize p=%x -> BADMAGIC]\n", a2); return (uint32_t)-1; }
+    block = (game_alloc_hdr *)GUEST_MEM(a2) - 1;
+    if (block->magic != GAME_HEAP_MAGIC) { fprintf(stderr, "[HeapSize p=%x -> BADMAGIC]\n", a2); return (uint32_t)-1; }
     return block->size;
 }
 
 uint32_t CCALL HeapReAlloc_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
-    tnp_alloc_hdr *block, *grown;
+    game_alloc_hdr *block, *grown;
     uint32_t old_size;
 
     (void)a0;
-    if (a2 == 0) return tnp_alloc(a1, a3);
-    block = (tnp_alloc_hdr *)GUEST_MEM(a2) - 1;
-    if (block->magic != TNP_HEAP_MAGIC) return 0;
+    if (a2 == 0) return game_alloc(a1, a3);
+    block = (game_alloc_hdr *)GUEST_MEM(a2) - 1;
+    if (block->magic != GAME_HEAP_MAGIC) return 0;
     old_size = block->size;
-    grown = (tnp_alloc_hdr *)x86_realloc(block, a3 + sizeof(tnp_alloc_hdr));
+    grown = (game_alloc_hdr *)x86_realloc(block, a3 + sizeof(game_alloc_hdr));
     if (grown == NULL) return 0;
-    grown->magic = TNP_HEAP_MAGIC;
+    grown->magic = GAME_HEAP_MAGIC;
     grown->size = a3;
-    if ((a1 & TNP_HEAP_ZERO) && a3 > old_size) memset((uint8_t *)(grown + 1) + old_size, 0, a3 - old_size);
+    if ((a1 & GAME_HEAP_ZERO) && a3 > old_size) memset((uint8_t *)(grown + 1) + old_size, 0, a3 - old_size);
     return GUEST_ADDR(grown + 1);
 }
 
@@ -313,21 +313,21 @@ uint32_t CCALL GlobalAlloc_c(uint32_t a0, uint32_t a1)
 {
     /* GMEM_ZEROINIT (0x40) must zero the block; MOVEABLE/other flags are
      * treated as a plain fixed allocation. */
-    return tnp_alloc((a0 & 0x0040u) ? TNP_HEAP_ZERO : 0, a1);
+    return game_alloc((a0 & 0x0040u) ? GAME_HEAP_ZERO : 0, a1);
 }
 
 uint32_t CCALL GlobalFree_c(uint32_t a0)
 {
-    tnp_release(a0);
+    game_release(a0);
     return 0;
 }
 
 uint32_t CCALL GlobalSize_c(uint32_t a0)
 {
-    tnp_alloc_hdr *block;
+    game_alloc_hdr *block;
     if (a0 == 0) return 0;
-    block = (tnp_alloc_hdr *)GUEST_MEM(a0) - 1;
-    if (block->magic != TNP_HEAP_MAGIC) return 0;
+    block = (game_alloc_hdr *)GUEST_MEM(a0) - 1;
+    if (block->magic != GAME_HEAP_MAGIC) return 0;
     return block->size;
 }
 
@@ -351,7 +351,7 @@ uint32_t CCALL GlobalMemoryStatus_c(uint32_t a0)
 
 uint32_t CCALL LocalFree_c(uint32_t a0)
 {
-    tnp_release(a0);
+    game_release(a0);
     return 0;
 }
 
@@ -738,8 +738,8 @@ uint32_t CCALL RegQueryValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_
     if (strcmp(name, "PakDirs") != 0) return 2;
     /* Space-separated directories searched for game files (the installed
      * directory). The game also auto-registers TNP.VPK and maps.vpk.
-     * TNP_PAKDIRS overrides. */
-    val = getenv("TNP_PAKDIRS");
+     * GAME_PAKDIRS overrides. */
+    val = getenv("GAME_PAKDIRS");
     if (val == NULL) val = "tnp tnp.vpk";
     len = strlen(val) + 1;
     if (a5 == 0) return 87; /* ERROR_INVALID_PARAMETER */
@@ -839,7 +839,7 @@ uint32_t CCALL SetForegroundWindow_c(uint32_t a0)
 /* Microseconds since the first call, plus one second.  The game keeps absolute times in
  * its own state and treats the gap to a zero-initialised "last time" as time passed, so
  * a clock that starts at the machine's uptime makes its first frame days long. */
-static uint64_t tnp_now_us(void)
+static uint64_t game_now_us(void)
 {
     static uint64_t base;
     struct timespec ts;
@@ -902,13 +902,13 @@ uint32_t CCALL ResetEvent_c(uint32_t a0)
 uint32_t CCALL WaitForSingleObject_c(uint32_t a0, uint32_t a1)
 {
     handle h = (handle)GUEST_MEM(a0);
-    uint64_t deadline = tnp_now_us() + (uint64_t)a1 * 1000;
+    uint64_t deadline = game_now_us() + (uint64_t)a1 * 1000;
 
     if (h == NULL || h->handle_type != HT_EVENT) return 0xFFFFFFFFu; /* WAIT_FAILED */
 
     while (!h->eh.signaled)
     {
-        if (a1 != 0xFFFFFFFFu && tnp_now_us() >= deadline) return 0x102; /* WAIT_TIMEOUT */
+        if (a1 != 0xFFFFFFFFu && game_now_us() >= deadline) return 0x102; /* WAIT_TIMEOUT */
         usleep(1000);
     }
     if (!h->eh.manual_reset) h->eh.signaled = 0;

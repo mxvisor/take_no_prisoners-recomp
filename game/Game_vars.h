@@ -160,7 +160,7 @@ EXTERNAL_VARIABLE int Game_MT32DelaySysex;			/* Add delays when sending sysex me
 // 3d engine variables
 EXTERNAL_CVAR_BGN volatile uint32_t Game_UseEnhanced3DEngine; EXTERNAL_CVAR_END
 EXTERNAL_VARIABLE volatile uint32_t Game_UseEnhanced3DEngineNewValue;
-EXTERNAL_VARIABLE int Game_Enhanced3DFactor;		/* factor of the enhanced 3D rendering (TNP-hires.c) */
+EXTERNAL_VARIABLE int Game_Enhanced3DFactor;		/* factor of the enhanced 3D rendering (Game_hires.c) */
 EXTERNAL_VARIABLE int Game_SpriteSmoothing;		/* the enhanced 3D rendering smooths magnified sprites */
 EXTERNAL_VARIABLE int Game_3DFiltering;		/* the enhanced 3D rendering filters the ground and the textures */
 EXTERNAL_VARIABLE uint8_t *Game_ScreenViewpartOverlay[2];

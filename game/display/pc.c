@@ -28,18 +28,18 @@
  * The flip thread expands the 320x200 frame through the palette into 32-bit
  * pixels here (Display_Flip_Procedure); main.c scales that up by whole pixels
  * and keeps the picture 4:3 inside the window (Game_Display_Flip).  The
- * palette is the game's DAC in 8-bit levels, set by TNP-runtime.c's port 3C9h
+ * palette is the game's DAC in 8-bit levels, set by Game_runtime.c's port 3C9h
  * through Set_Palette_Value.
  *
- * With the enhanced 3D rendering (TNP-hires.c) the frame is 320k x 240k, 4:3
- * as the picture is, and TNP_HiresFlip makes it. */
+ * With the enhanced 3D rendering (Game_hires.c) the frame is 320k x 240k, 4:3
+ * as the picture is, and Game_HiresFlip makes it. */
 
 #include <stdio.h>
 #include <string.h>
 #include "../Game_defs.h"
 #include "../Game_vars.h"
 #include "../display.h"
-#include "../TNP-hires.h"
+#include "Game_hires.h"
 #include "palette32bgra.h"
 
 static void Set_Palette_Value2(uint32_t index, uint32_t r, uint32_t g, uint32_t b)
@@ -74,7 +74,7 @@ static void Flip_320x200x8_to_320x200x32(const uint8_t *src, uint32_t *dst)
 
 static void Flip_320x200x8_to_Hires(const uint8_t *src, uint32_t *dst)
 {
-    TNP_HiresFlip(src, dst, &Game_Palette[0].pix);
+    Game_HiresFlip(src, dst, &Game_Palette[0].pix);
 }
 
 void Init_Display(void)
@@ -114,10 +114,10 @@ void Init_Display2(void)
     Render_Height = 200;
     Display_Flip_Procedure = (Game_Flip_Procedure) &Flip_320x200x8_to_320x200x32;
 
-    if (TNP_HiresFactor() != 0 && TNP_HiresInit() == 0)
+    if (Game_HiresFactor() != 0 && Game_HiresInit() == 0)
     {
-        Render_Width = 320 * TNP_HiresFactor();
-        Render_Height = TNP_HiresHeight();
+        Render_Width = 320 * Game_HiresFactor();
+        Render_Height = Game_HiresHeight();
         Display_Flip_Procedure = (Game_Flip_Procedure) &Flip_320x200x8_to_Hires;
     }
 }
@@ -142,7 +142,7 @@ int Config_Display(char *str, char *param)
     {
         num_int = 0;
         sscanf(param, "%i", &num_int);
-        if ((num_int >= 2) && (num_int <= TNP_HIRES_MAX_FACTOR))
+        if ((num_int >= 2) && (num_int <= GAME_HIRES_MAX_FACTOR))
         {
             Game_Enhanced3DFactor = num_int;
         }

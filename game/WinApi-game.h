@@ -3,8 +3,8 @@
  *  Generated: 2026-10-08
  */
 
-#if !defined(_WINAPI_TNP_H_INCLUDED_)
-#define _WINAPI_TNP_H_INCLUDED_
+#if !defined(_WINAPI_GAME_H_INCLUDED_)
+#define _WINAPI_GAME_H_INCLUDED_
 
 #include "platform.h"
 #include <stdint.h>
@@ -17,7 +17,7 @@ uint32_t CCALL AllocConsole_c(void);
 uint32_t CCALL auxGetDevCapsA_c(uint32_t a0, uint32_t a1, uint32_t a2);
 uint32_t CCALL auxGetNumDevs_c(void);
 uint32_t CCALL auxGetVolume_c(uint32_t a0, uint32_t a1);
-/* TNP-RuntimeGlue.c: call a guest stdcall procedure (guest address, argument count, guest-value arguments) */
+/* Game_RuntimeGlue.c: call a guest stdcall procedure (guest address, argument count, guest-value arguments) */
 uint32_t CCALL Winapi_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args);
 
 uint32_t CCALL auxSetVolume_c(uint32_t a0, uint32_t a1);

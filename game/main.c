@@ -42,7 +42,7 @@
 #include "Game_thread.h"
 #include "input.h"
 #include "main.h"
-#include "TNP-runtime.h"
+#include "Game_runtime.h"
 #include "touchgamepad.h"
 #include "WinApi-kernel32.h"
 #include "WinApi-dinput.h"
@@ -461,7 +461,7 @@ static void Log_Open(void)
     FILE *log;
     int length;
 
-    if ((has_stdout && has_stderr) || TNP_SelectWriteRoot() != 0) return;
+    if ((has_stdout && has_stderr) || Game_SelectWriteRoot() != 0) return;
     CreateDirectoryA(Game_WriteRoot(), NULL);
     length = snprintf(Log_Path, sizeof(Log_Path), "%s\\take-no-prisoners.log", Game_WriteRoot());
     if (length < 0 || length >= (int)sizeof(Log_Path) || (log = fopen(Log_Path, "w")) == NULL)
@@ -594,7 +594,7 @@ static int Game_Run(int argc, char *argv[])
     }
 #endif
 
-    if (TNP_RuntimeInit() != 0)
+    if (Game_RuntimeInit() != 0)
     {
         fprintf(stderr, "Could not initialize the runtime: %s\n", SDL_GetError());
         x86_deinit_malloc();
@@ -603,13 +603,13 @@ static int Game_Run(int argc, char *argv[])
         return 1;
     }
 
-    fprintf(stderr, "TNP_RuntimeInit complete, data_root='%s'\n", TNP_DataRoot());
+    fprintf(stderr, "Game_RuntimeInit complete, data_root='%s'\n", Game_DataRoot());
 
     Game_SetMainArgs(argc, argv);
     Winapi_SetCommandLine(argc, argv);
     Game_Event_Loop();
 
-    TNP_RuntimeDeinit();
+    Game_RuntimeDeinit();
     x86_deinit_malloc();
     Cleanup_Input();
     Cleanup_Audio();
@@ -624,7 +624,7 @@ static int Game_Run(int argc, char *argv[])
    `adb logcat -s TakeNoPrisoners` shows what the port prints.  The paths the
    TakeNoPrisonersActivity created are handed to the runtime through the same
    environment the desktop uses. */
-static void *tnp_log_pump(void *arg)
+static void *game_log_pump(void *arg)
 {
     int fd = (int)(intptr_t)arg;
     char buf[512];
@@ -638,7 +638,7 @@ static void *tnp_log_pump(void *arg)
     return NULL;
 }
 
-static void tnp_android_setup(void)
+static void game_android_setup(void)
 {
     int fds[2];
     const char *base;
@@ -650,7 +650,7 @@ static void tnp_android_setup(void)
         dup2(fds[1], STDOUT_FILENO);
         dup2(fds[1], STDERR_FILENO);
         close(fds[1]);
-        if (pthread_create(&thread, NULL, tnp_log_pump, (void *)(intptr_t)fds[0]) == 0)
+        if (pthread_create(&thread, NULL, game_log_pump, (void *)(intptr_t)fds[0]) == 0)
         {
             pthread_detach(thread);
         }
@@ -662,9 +662,9 @@ static void tnp_android_setup(void)
     if (base != NULL)
     {
         snprintf(path, sizeof(path), "%s/game", base);
-        setenv("TNP_DATA_DIR", path, 1);
+        setenv("GAME_DATA_DIR", path, 1);
         snprintf(path, sizeof(path), "%s/write", base);
-        setenv("TNP_WRITE_ROOT", path, 1);
+        setenv("GAME_WRITE_ROOT", path, 1);
     }
 }
 #endif
@@ -677,7 +677,7 @@ int main(int argc, char *argv[])
     Log_Open();
 #endif
 #if defined(__ANDROID__)
-    tnp_android_setup();
+    game_android_setup();
 #endif
     code = Game_Run(argc, argv);
 #if defined(_WIN32)
