@@ -54,4 +54,8 @@
     (((text) != NULL && strstr((text), "movies were not found") != NULL) ? 6 /* IDYES */ : \
      ((text) != NULL && strstr((text), "DEFAULT") != NULL) ? 1 /* IDOK */ : 0)
 
+/* Game_eventloop.c: while DirectInput is active the game reads keys by itself */
+#include "WinApi-dinput.h"
+#define GAME_KEYBOARD_BLOCKED() winapi_is_dinput_active()
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */
