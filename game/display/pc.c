@@ -28,18 +28,13 @@
  * The flip thread expands the 320x200 frame through the palette into 32-bit
  * pixels here (Display_Flip_Procedure); main.c scales that up by whole pixels
  * and keeps the picture 4:3 inside the window (Game_Display_Flip).  The
- * palette is the game's DAC in 8-bit levels, set by Game_runtime.c's port 3C9h
- * through Set_Palette_Value.
- *
- * With the enhanced 3D rendering (Game_hires.c) the frame is 320k x 240k, 4:3
- * as the picture is, and Game_HiresFlip makes it. */
+ * palette is the game's DAC in 8-bit levels, set through Set_Palette_Value. */
 
 #include <stdio.h>
 #include <string.h>
 #include "../Game_defs.h"
 #include "../Game_vars.h"
 #include "../display.h"
-#include "Game_hires.h"
 #include "palette32bgra.h"
 
 static void Set_Palette_Value2(uint32_t index, uint32_t r, uint32_t g, uint32_t b)
@@ -72,19 +67,10 @@ static void Flip_320x200x8_to_320x200x32(const uint8_t *src, uint32_t *dst)
     }
 }
 
-static void Flip_320x200x8_to_Hires(const uint8_t *src, uint32_t *dst)
-{
-    Game_HiresFlip(src, dst, &Game_Palette[0].pix);
-}
-
 void Init_Display(void)
 {
     Display_FSType = 1;
     Display_Fullscreen = 0;
-    Game_UseEnhanced3DEngine = 0;
-    Game_Enhanced3DFactor = 4;
-    Game_SpriteSmoothing = 1;
-    Game_3DFiltering = 0;
 }
 
 void Init_Display2(void)
@@ -113,66 +99,12 @@ void Init_Display2(void)
     Render_Width = 320;
     Render_Height = 200;
     Display_Flip_Procedure = (Game_Flip_Procedure) &Flip_320x200x8_to_320x200x32;
-
-    if (Game_HiresFactor() != 0 && Game_HiresInit() == 0)
-    {
-        Render_Width = 320 * Game_HiresFactor();
-        Render_Height = Game_HiresHeight();
-        Display_Flip_Procedure = (Game_Flip_Procedure) &Flip_320x200x8_to_Hires;
-    }
 }
 
 int Config_Display(char *str, char *param)
 {
-    int num_int;
-
-    if ( strcasecmp(str, "Display_Enhanced_3D_Rendering") == 0 ) // str equals "Display_Enhanced_3D_Rendering"
-    {
-        if ( strcasecmp(param, "on") == 0 ) // param equals "on"
-        {
-            Game_UseEnhanced3DEngine = 1;
-        }
-        else if ( strcasecmp(param, "off") == 0 ) // param equals "off"
-        {
-            Game_UseEnhanced3DEngine = 0;
-        }
-        return 1;
-    }
-    else if ( strcasecmp(str, "Display_3D_Factor") == 0 ) // str equals "Display_3D_Factor"
-    {
-        num_int = 0;
-        sscanf(param, "%i", &num_int);
-        if ((num_int >= 2) && (num_int <= GAME_HIRES_MAX_FACTOR))
-        {
-            Game_Enhanced3DFactor = num_int;
-        }
-        return 1;
-    }
-    else if ( strcasecmp(str, "Display_3D_Sprite_Smoothing") == 0 ) // str equals "Display_3D_Sprite_Smoothing"
-    {
-        if ( strcasecmp(param, "on") == 0 ) // param equals "on"
-        {
-            Game_SpriteSmoothing = 1;
-        }
-        else if ( strcasecmp(param, "off") == 0 ) // param equals "off"
-        {
-            Game_SpriteSmoothing = 0;
-        }
-        return 1;
-    }
-    else if ( strcasecmp(str, "Display_3D_Filtering") == 0 ) // str equals "Display_3D_Filtering"
-    {
-        if ( strcasecmp(param, "on") == 0 ) // param equals "on"
-        {
-            Game_3DFiltering = 1;
-        }
-        else if ( strcasecmp(param, "off") == 0 ) // param equals "off"
-        {
-            Game_3DFiltering = 0;
-        }
-        return 1;
-    }
-
+    (void)str;
+    (void)param;
     return 0;
 }
 
