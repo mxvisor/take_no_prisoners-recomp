@@ -47,8 +47,8 @@
 
 #include "WinApi-tnp.h"
 #include "Game_memory.h"
-#include "TNP-cdrom.h"
-#include "TNP-music.h"
+#include "Game_cdrom.h"
+#include "Game_music.h"
 
 #if defined(PTROFS_64BIT)
 #define GUEST_MEM(a) ((void *)(uintptr_t)((a) ? ((uint64_t)(a) + pointer_offset) : 0))
@@ -144,13 +144,13 @@ static int trace_mci(void)
 
 static int last_track(void)
 {
-    return TNP_CdLastTrack();
+    return Game_CdLastTrack();
 }
 
 static int32_t track_start(int track)
 {
     int32_t start = 0;
-    for (int number = 1; number < track; number++) start += TNP_CdTrackSectors(number);
+    for (int number = 1; number < track; number++) start += Game_CdTrackSectors(number);
     return start;
 }
 
@@ -233,7 +233,7 @@ static int32_t current_position(void)
 /* TNP-music ends a track by itself; that is the end of play here too */
 static void update_mode(void)
 {
-    if (mode == MCI_MODE_PLAY && !TNP_MusicPlaying()) {
+    if (mode == MCI_MODE_PLAY && !Game_MusicPlaying()) {
         stopped_at = play_to;
         mode = MCI_MODE_STOP;
     }
@@ -244,9 +244,9 @@ static uint32_t start_play(int32_t from, int32_t to)
     int track = track_at(from);
 
     if (from < 0 || from >= disc_length() || to <= from) return MCIERR_OUTOFRANGE;
-    if (!TNP_CdTrackIsAudio(track)) return MCIERR_OUTOFRANGE;
+    if (!Game_CdTrackIsAudio(track)) return MCIERR_OUTOFRANGE;
     /* the audio tracks of one image follow each other: play runs across them */
-    TNP_MusicPlay(track, (uint32_t)(from - track_start(track)), (uint32_t)(to - from));
+    Game_MusicPlay(track, (uint32_t)(from - track_start(track)), (uint32_t)(to - from));
     play_from = from;
     play_to = to;
     play_ticks = SDL_GetTicks();
@@ -259,10 +259,10 @@ static void stop_play(int pause)
 {
     stopped_at = current_position();
     if (pause && mode == MCI_MODE_PLAY) {
-        TNP_MusicPause();
+        Game_MusicPause();
         mode = MCI_MODE_PAUSE;
     } else {
-        TNP_MusicHalt();
+        Game_MusicHalt();
         mode = MCI_MODE_STOP;
     }
 }
@@ -280,7 +280,7 @@ static uint32_t cd_status(uint32_t flags, uint32_t *parms)
     update_mode();
     switch (parms[2]) {
     case MCI_STATUS_LENGTH:
-        parms[1] = length_format((flags & MCI_TRACK) ? TNP_CdTrackSectors((int)track) : disc_length());
+        parms[1] = length_format((flags & MCI_TRACK) ? Game_CdTrackSectors((int)track) : disc_length());
         return 0;
     case MCI_STATUS_POSITION:
         parms[1] = to_format((flags & MCI_TRACK) ? track_start((int)track) : current_position());
@@ -303,7 +303,7 @@ static uint32_t cd_status(uint32_t flags, uint32_t *parms)
         return 0;
     case MCI_CDA_STATUS_TYPE_TRACK:
         if (!(flags & MCI_TRACK)) return MCIERR_OUTOFRANGE;
-        parms[1] = TNP_CdTrackIsAudio((int)track) ? MCI_CDA_TRACK_AUDIO : MCI_CDA_TRACK_OTHER;
+        parms[1] = Game_CdTrackIsAudio((int)track) ? MCI_CDA_TRACK_AUDIO : MCI_CDA_TRACK_OTHER;
         return 0;
     }
     return MCIERR_UNRECOGNIZED_COMMAND;
@@ -329,7 +329,7 @@ uint32_t CCALL mciSendCommandA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t
         }
         if (!cdaudio) result = MCIERR_INVALID_DEVICE_NAME;
         /* no image, or one without music, or music off: a drive with no audio CD in it */
-        else if (disc_length() == 0 || !TNP_MusicEnabled()) result = MCIERR_DEVICE_NOT_READY;
+        else if (disc_length() == 0 || !Game_MusicEnabled()) result = MCIERR_DEVICE_NOT_READY;
         else {
             if (!cd_open) {
                 time_format = MCI_FORMAT_MSF;
@@ -396,7 +396,7 @@ uint32_t CCALL mciSendCommandA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t
     case MCI_RESUME:
         result = 0;
         if (mode == MCI_MODE_PAUSE) {
-            TNP_MusicResume();
+            Game_MusicResume();
             play_from = stopped_at;
             play_ticks = SDL_GetTicks();
             mode = MCI_MODE_PLAY;
@@ -472,7 +472,7 @@ uint32_t CCALL auxSetVolume_c(uint32_t a0, uint32_t a1)
     /* low word left, high word right; SDL_mixer has one music volume */
     left = a1 & 0xFFFF;
     right = a1 >> 16;
-    TNP_MusicVolume((int)(((left > right) ? left : right) * 128 / 0xFFFF));
+    Game_MusicVolume((int)(((left > right) ? left : right) * 128 / 0xFFFF));
     if (trace_mci()) fprintf(stderr, "[aux volume %08x]\n", a1);
     return 0;
 }

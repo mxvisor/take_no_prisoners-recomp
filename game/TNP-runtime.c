@@ -53,11 +53,11 @@
 #include "Game_vars.h"
 #include "display.h"
 #include "virtualfs.h"
-#include "TNP-cdrom.h"
-#include "TNP-file.h"
+#include "Game_cdrom.h"
+#include "Game_file.h"
 #include "TNP-runtime.h"
-#include "TNP-sound.h"
-#include "TNP-music.h"
+#include "Game_sound.h"
+#include "Game_music.h"
 #include "Game_thread.h"
 #include "llasm_cpu.h"
 #include "Game_hooks.h"
@@ -253,7 +253,7 @@ static uint8_t dac_write_component;
 static uint8_t dac_read_index;
 static uint8_t dac_read_component;
 static uint8_t dac_state; /* port 3C7h read: 0 after 3C8h (writing), 3 after 3C7h (reading) */
-static tnp_file *dos_handles[TNP_MAX_HANDLES];
+static game_file *dos_handles[GAME_MAX_HANDLES];
 static uint32_t interrupt_vectors[TNP_MAX_VECTORS];
 static uint8_t key_queue[TNP_KEY_QUEUE_SIZE];
 static unsigned int key_queue_read;
@@ -673,9 +673,9 @@ static int resolve_dos_path(const char *dos_path, char *host_path, size_t host_p
     return 0;
 }
 
-static tnp_file *dos_file(uint16_t handle)
+static game_file *dos_file(uint16_t handle)
 {
-    return handle < TNP_MAX_HANDLES ? dos_handles[handle] : NULL;
+    return handle < GAME_MAX_HANDLES ? dos_handles[handle] : NULL;
 }
 
 /* A path on the CD drive: its part after "D:", else NULL. */
@@ -688,10 +688,10 @@ static const char *cd_relative_path(const char *dos_path)
 
 /* Opens a file on the CD, read-only as the medium is. NULL, errno set, when
  * it is not there (ENOENT) or a write is asked for (EACCES). */
-static tnp_file *open_cd_file(const char *relative, int write)
+static game_file *open_cd_file(const char *relative, int write)
 {
-    tnp_cd_entry entry;
-    if (TNP_CdFind(relative, &entry) != 0 || entry.directory) {
+    game_cd_entry entry;
+    if (Game_CdFind(relative, &entry) != 0 || entry.directory) {
         errno = ENOENT;
         return NULL;
     }
@@ -699,14 +699,14 @@ static tnp_file *open_cd_file(const char *relative, int write)
         errno = EACCES;
         return NULL;
     }
-    tnp_file *file = TNP_CdOpen(relative);
+    game_file *file = Game_CdOpen(relative);
     if (file == NULL) errno = ENOENT;
     return file;
 }
 
-static int allocate_handle(tnp_file *file)
+static int allocate_handle(game_file *file)
 {
-    for (int handle = 5; handle < TNP_MAX_HANDLES; handle++) {
+    for (int handle = 5; handle < GAME_MAX_HANDLES; handle++) {
         if (dos_handles[handle] == NULL) {
             dos_handles[handle] = file;
             return handle;
@@ -716,17 +716,17 @@ static int allocate_handle(tnp_file *file)
 }
 
 /* The handle table and path resolution above, for TNP-proc-vfs.c. */
-extern "C" int TNP_ResolveDataPath(const char *dos_path, char *host_path, size_t host_path_size)
+extern "C" int Game_ResolveDataPath(const char *dos_path, char *host_path, size_t host_path_size)
 {
     return resolve_dos_path(dos_path, host_path, host_path_size);
 }
 
-extern "C" const char *TNP_WriteRoot(void)
+extern "C" const char *Game_WriteRoot(void)
 {
     return write_root;
 }
 
-extern "C" int TNP_WriteRootIsDataRoot(void)
+extern "C" int Game_WriteRootIsDataRoot(void)
 {
     return write_root_is_data_root;
 }
@@ -734,8 +734,8 @@ extern "C" int TNP_WriteRootIsDataRoot(void)
 /* With the write root in the game directory: where a C: path is written. A
  * file that is there keeps its own name, whatever its case; a new one goes
  * into its directory under the name in upper case, as DOS makes it, and
- * *new_in is that directory, for TNP_GameDirAdded once the file exists. */
-extern "C" int TNP_GameDirWritePath(const char *dos_path, char *host_path, size_t host_path_size, void **new_in)
+ * *new_in is that directory, for Game_GameDirAdded once the file exists. */
+extern "C" int Game_GameDirWritePath(const char *dos_path, char *host_path, size_t host_path_size, void **new_in)
 {
     char rewritten[PATH_MAX];
     char found[MAX_PATH];
@@ -772,36 +772,36 @@ extern "C" int TNP_GameDirWritePath(const char *dos_path, char *host_path, size_
     }
 }
 
-/* A file TNP_GameDirWritePath placed, now created: into the VFS, so opens by
- * TNP_ResolveDataPath and FindFirst see it, as Albion's Game_fopen does. */
-extern "C" void TNP_GameDirAdded(void *new_in, const char *host_path)
+/* A file Game_GameDirWritePath placed, now created: into the VFS, so opens by
+ * Game_ResolveDataPath and FindFirst see it, as Albion's Game_fopen does. */
+extern "C" void Game_GameDirAdded(void *new_in, const char *host_path)
 {
     if (new_in != NULL) vfs_add_file((file_entry *)new_in, host_path, 0);
 }
 
-extern "C" int TNP_AttachHandle(tnp_file *file)
+extern "C" int Game_AttachHandle(game_file *file)
 {
     return allocate_handle(file);
 }
 
-extern "C" tnp_file *TNP_OpenCdFile(const char *dos_path, int write, int *on_cd)
+extern "C" game_file *Game_OpenCdFile(const char *dos_path, int write, int *on_cd)
 {
     const char *relative = cd_relative_path(dos_path);
     *on_cd = relative != NULL;
     return relative != NULL ? open_cd_file(relative, write) : NULL;
 }
 
-extern "C" tnp_file *TNP_HandleFile(int handle)
+extern "C" game_file *Game_HandleFile(int handle)
 {
     return handle >= 0 ? dos_file((uint16_t)handle) : NULL;
 }
 
-extern "C" void TNP_ReleaseHandle(int handle)
+extern "C" void Game_ReleaseHandle(int handle)
 {
-    if (handle >= 0 && handle < TNP_MAX_HANDLES) dos_handles[handle] = NULL;
+    if (handle >= 0 && handle < GAME_MAX_HANDLES) dos_handles[handle] = NULL;
 }
 
-extern "C" int TNP_TraceFileEnabled(void)
+extern "C" int Game_TraceFileEnabled(void)
 {
     return trace_file_enabled();
 }
@@ -1147,7 +1147,7 @@ void SR_CheckTimer(void)
                  * the BIOS handler, which call_guest_interrupt_vector's tick
                  * models.  Either handler may reprogram the PIT, which moves
                  * pit_next_tick past `counter` and ends this loop. */
-                TNP_AIL_TimerInterrupt();
+                Game_AIL_TimerInterrupt();
                 call_guest_interrupt_vector(0x08);
                 if (Thread_Exit) Game_StopMain();
             }
@@ -1310,7 +1310,7 @@ static void dump_guest_dir_dump(void)
 
 /* The game opens ERROR.LOG only on its fatal-error path; that open is the
  * TNP_DUMP trigger, from dos_open below or from Game_fopen (TNP-proc-vfs.c). */
-extern "C" void TNP_DumpGuestMemory(void)
+extern "C" void Game_DumpGuestMemory(void)
 {
     dump_guest_dir_dump();
 }
@@ -1321,7 +1321,7 @@ static void dos_open(interrupt_frame *frame)
     const char *mode = (frame_al(frame) & 3) == 0 ? "rb" : "rb+";
     const char *dos_filename = (const char *)guest_pointer(frame->edx);
     const char *cd_path = cd_relative_path(dos_filename);
-    tnp_file *file;
+    game_file *file;
     if (cd_path != NULL) {
         file = open_cd_file(cd_path, (frame_al(frame) & 3) != 0);
         snprintf(resolved_path, sizeof(resolved_path), "CD:%s", cd_path);
@@ -1330,7 +1330,7 @@ static void dos_open(interrupt_frame *frame)
         errno = ENOENT;
     } else {
         if (strstr(resolved_path, "ERROR.LOG") != NULL) dump_guest_dir_dump();
-        file = tnp_file_host(fopen(resolved_path, mode));
+        file = game_file_host(fopen(resolved_path, mode));
     }
     if (file == NULL) {
         if (trace_file_enabled()) fprintf(stderr, "FILE OPENFAIL '%s'\n", dos_filename);
@@ -1339,7 +1339,7 @@ static void dos_open(interrupt_frame *frame)
     }
     int handle = allocate_handle(file);
     if (handle < 0) {
-        tnp_fclose(file);
+        game_fclose(file);
         dos_error(frame, 4);
         return;
     }
@@ -1358,7 +1358,7 @@ static void dos_create(interrupt_frame *frame)
 {
     const char *dos_filename = (const char *)guest_pointer(frame->edx);
     errno = 0;
-    tnp_file *file = TNP_OpenGameFile(dos_filename, 'w', 1);
+    game_file *file = Game_OpenGameFile(dos_filename, 'w', 1);
     if (file == NULL) {
         if (trace_file_enabled()) fprintf(stderr, "FILE CREATEFAIL '%s'\n", dos_filename);
         dos_error(frame, errno == EACCES ? 5 : 3);
@@ -1366,7 +1366,7 @@ static void dos_create(interrupt_frame *frame)
     }
     int handle = allocate_handle(file);
     if (handle < 0) {
-        tnp_fclose(file);
+        game_fclose(file);
         dos_error(frame, 4);
         return;
     }
@@ -1439,12 +1439,12 @@ static void dos_get_time(interrupt_frame *frame)
 
 static void dos_read(interrupt_frame *frame)
 {
-    tnp_file *file = dos_file(frame_bx(frame));
+    game_file *file = dos_file(frame_bx(frame));
     if (file == NULL) {
         dos_error(frame, 6);
         return;
     }
-    long at = tnp_ftell(file);
+    long at = game_ftell(file);
     /* This is a 32-bit DOS4GW program: a transfer count lives in the full
      * ECX, not just CX, and can legitimately exceed 65535 in one call (the
      * TANK.RES resource loader reads its chunks in flat 0x10000-byte pages).
@@ -1464,9 +1464,9 @@ static void dos_read(interrupt_frame *frame)
                 at, frame_cx(frame), frame->edx, frame->eax, frame->ebx, frame->ecx, frame->edx,
                 frame->esi, frame->edi, frame->ebp, frame->ignored_esp);
     }
-    size_t length = tnp_fread(guest_pointer(frame->edx), count, file);
-    if (tnp_ferror(file)) {
-        tnp_clearerr(file);
+    size_t length = game_fread(guest_pointer(frame->edx), count, file);
+    if (game_ferror(file)) {
+        game_clearerr(file);
         dos_error(frame, 5);
         return;
     }
@@ -1497,7 +1497,7 @@ static void dos_write(interrupt_frame *frame)
         set_carry(frame, 0);
         return;
     }
-    tnp_file *file = dos_file(handle);
+    game_file *file = dos_file(handle);
     if (file == NULL) {
         dos_error(frame, 6);
         return;
@@ -1505,9 +1505,9 @@ static void dos_write(interrupt_frame *frame)
     /* A count of 0 cuts the file at the current position: WATCOM's open does
      * this for O_TRUNC (0x6AB79), and so does its write(fd, buf, 0). */
     if (length == 0) {
-        if (trace_file_enabled()) fprintf(stderr, "FILE TRUNC h=%02x at=%08lx\n", handle, tnp_ftell(file));
-        if (tnp_ftruncate(file) != 0) {
-            tnp_clearerr(file);
+        if (trace_file_enabled()) fprintf(stderr, "FILE TRUNC h=%02x at=%08lx\n", handle, game_ftell(file));
+        if (game_ftruncate(file) != 0) {
+            game_clearerr(file);
             dos_error(frame, 5);
             return;
         }
@@ -1515,7 +1515,7 @@ static void dos_write(interrupt_frame *frame)
         set_carry(frame, 0);
         return;
     }
-    size_t written = tnp_fwrite(guest_pointer(frame->edx), length, file);
+    size_t written = game_fwrite(guest_pointer(frame->edx), length, file);
     if (written != length) {
         dos_error(frame, 5);
         return;
@@ -1526,18 +1526,18 @@ static void dos_write(interrupt_frame *frame)
 
 static void dos_seek(interrupt_frame *frame)
 {
-    tnp_file *file = dos_file(frame_bx(frame));
+    game_file *file = dos_file(frame_bx(frame));
     int origin = frame_al(frame) == 0 ? SEEK_SET : frame_al(frame) == 1 ? SEEK_CUR : SEEK_END;
     int32_t offset = (int32_t)((frame->ecx << 16) | frame_dx(frame));
     if (trace_file_enabled()) {
         fprintf(stderr, "FILE SEEK h=%02x al=%02x off=%08x at=%08lx\n",
-                frame_bx(frame), frame_al(frame), (uint32_t)offset, file != NULL ? tnp_ftell(file) : -1L);
+                frame_bx(frame), frame_al(frame), (uint32_t)offset, file != NULL ? game_ftell(file) : -1L);
     }
-    if (file == NULL || tnp_fseek(file, offset, origin) != 0) {
+    if (file == NULL || game_fseek(file, offset, origin) != 0) {
         dos_error(frame, 1);
         return;
     }
-    long position = tnp_ftell(file);
+    long position = game_ftell(file);
     if (position < 0) {
         dos_error(frame, 1);
         return;
@@ -1558,13 +1558,13 @@ static void dos_seek(interrupt_frame *frame)
 static void dos_close(interrupt_frame *frame)
 {
     uint16_t handle = frame_bx(frame);
-    tnp_file *file = dos_file(handle);
+    game_file *file = dos_file(handle);
     if (file == NULL) {
         dos_error(frame, 6);
         return;
     }
     dos_handles[handle] = NULL;
-    if (tnp_fclose(file) != 0) {
+    if (game_fclose(file) != 0) {
         dos_error(frame, 6);
         return;
     }
@@ -1781,7 +1781,7 @@ typedef struct {
     const char *dir;
 } cd_find;
 
-static void add_cd_match(const tnp_cd_entry *entry, void *arg)
+static void add_cd_match(const game_cd_entry *entry, void *arg)
 {
     const cd_find *find = (const cd_find *)arg;
     char where[PATH_MAX];
@@ -1819,7 +1819,7 @@ static void dos_findfirst(interrupt_frame *frame)
         strncpy(find_pattern, pattern, sizeof(find_pattern) - 1);
         find_pattern[sizeof(find_pattern) - 1] = 0;
         cd_find find = { attr_mask, cd_dir };
-        if (TNP_CdList(cd_dir, add_cd_match, &find) != 0) {
+        if (Game_CdList(cd_dir, add_cd_match, &find) != 0) {
             if (trace_file_enabled()) fprintf(stderr, "FILE FINDFAIL '%s' (CD dir '%s')\n", path, cd_dir);
             dos_error(frame, 0x03);
             return;
@@ -2071,14 +2071,14 @@ static void handle_mscdex(interrupt_frame *frame)
                 store_guest16(request + 3, 0x8100 | 0x0c);   /* data track: general failure */
                 break;
             }
-            TNP_MusicPlay(track, start - tnp_msf_to_hsg(tnp_cd_track_msf[track]), sectors);
+            Game_MusicPlay(track, start - tnp_msf_to_hsg(tnp_cd_track_msf[track]), sectors);
             break;
         }
         if (command == 0x85 || command == 0x88) {
             /* STOP AUDIO (loc_7D85A) / RESUME AUDIO */
             if (trace_file_enabled()) fprintf(stderr, "MSCDEX audio cmd=%02x\n", command);
-            if (command == 0x85) TNP_MusicStop();
-            else TNP_MusicResume();
+            if (command == 0x85) Game_MusicStop();
+            else Game_MusicResume();
             break;
         }
         if (command != 3) {
@@ -2540,20 +2540,20 @@ int TNP_RuntimeInit(void)
     find_next = 0;
     find_pattern[0] = 0;
     /* no audio device only silences the port */
-    TNP_AudioInit();
-    TNP_CdInit(data_root);
-    TNP_MusicInit();
+    Game_AudioInit();
+    Game_CdInit(data_root);
+    Game_MusicInit();
 
     return 0;
 }
 
 void TNP_RuntimeDeinit(void)
 {
-    TNP_MusicDeinit();
-    TNP_CdDeinit();
-    TNP_AudioDeinit();
-    for (int handle = 5; handle < TNP_MAX_HANDLES; handle++) {
-        if (dos_handles[handle] != NULL) tnp_fclose(dos_handles[handle]);
+    Game_MusicDeinit();
+    Game_CdDeinit();
+    Game_AudioDeinit();
+    for (int handle = 5; handle < GAME_MAX_HANDLES; handle++) {
+        if (dos_handles[handle] != NULL) game_fclose(dos_handles[handle]);
     }
     if (framebuffer != NULL) unmap_memory_32bit(framebuffer, TNP_FRAMEBUFFER_MAP_SIZE);
     if (tnp_lowmem != NULL) unmap_memory_32bit(tnp_lowmem, TNP_LOWMEM_SIZE);

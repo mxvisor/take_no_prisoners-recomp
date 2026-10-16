@@ -37,4 +37,7 @@
  * started from; they are renamed in one step) */
 #define GAME_ENV(name) "TNP_" name
 
+/* a directory on the CD that tells a copy of the disc from an installed game */
+#define GAME_CD_MARKER "AVIS"
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */

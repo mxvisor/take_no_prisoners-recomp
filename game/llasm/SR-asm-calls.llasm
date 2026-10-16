@@ -27,8 +27,8 @@ include llasm.llinc
 ;; after the call would read an unset tmp0 instead of the key state.
 func Game_checkch
 func Game_getch
-func TNP_vprintf *format, *ap
-func TNP_vsprintf *buf, *format, *ap
+func Game_vprintf *format, *ap
+func Game_vsprintf *buf, *format, *ap
 funcp Game_malloc size
 funcv Game_free *ptr
 funcp Game_fopen *filename, *mode
@@ -38,8 +38,8 @@ func Game_fwrite *buffer, size, count, *stream
 func Game_fseek *stream, offset, whence
 func Game_fgetc *stream
 funcv Game_setbuf *stream, *buffer
-func TNP_vfprintf *stream, *format, *ap
-func TNP_vfscanf *stream, *format, *ap
+func Game_vfprintf *stream, *format, *ap
+func Game_vfscanf *stream, *format, *ap
 func Game_open *path, oflag
 func Game_read handle, *buffer, length
 func Game_close handle
@@ -89,7 +89,7 @@ proc SR_printf public
     add tmp0, esp, 4
     load tmp0, tmp0, 4
     add tmp1, esp, 2*4
-    call TNP_vprintf tmp0, tmp1
+    call Game_vprintf tmp0, tmp1
     mov eax, tmp0
     load tmp0, esp, 4
     add esp, esp, 4
@@ -108,7 +108,7 @@ proc SR_sprintf public
     add tmp1, esp, 2*4
     load tmp1, tmp1, 4
     add tmp2, esp, 3*4
-    call TNP_vsprintf tmp0, tmp1, tmp2
+    call Game_vsprintf tmp0, tmp1, tmp2
     mov eax, tmp0
     load tmp0, esp, 4
     add esp, esp, 4
@@ -240,7 +240,7 @@ proc SR_fprintf public
     add tmp1, esp, 2*4
     load tmp1, tmp1, 4
     add tmp2, esp, 3*4
-    call TNP_vfprintf tmp0, tmp1, tmp2
+    call Game_vfprintf tmp0, tmp1, tmp2
     mov eax, tmp0
     load tmp0, esp, 4
     add esp, esp, 4
@@ -253,7 +253,7 @@ proc SR_fscanf public
     add tmp1, esp, 2*4
     load tmp1, tmp1, 4
     add tmp2, esp, 3*4
-    call TNP_vfscanf tmp0, tmp1, tmp2
+    call Game_vfscanf tmp0, tmp1, tmp2
     mov eax, tmp0
     load tmp0, esp, 4
     add esp, esp, 4

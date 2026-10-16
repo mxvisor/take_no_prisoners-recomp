@@ -85,7 +85,7 @@ static clockid_t monotonic_clock_id;
 #endif
 #include "WinApi-kernel32.h"
 #include "Game-Memory.h"
-#include "TNP-cdrom.h"
+#include "Game_cdrom.h"
 
 
 #define GENERIC_READ    0x80000000
@@ -133,7 +133,7 @@ static int is_d_drive_path(const char *path)
 
 static void redirect_d_drive(const char *src, char *dst)
 {
-    const char *disc_dir = TNP_CdDiscDir();
+    const char *disc_dir = Game_CdDiscDir();
     if (!is_d_drive_path(src)) return;
     if (disc_dir[0] == 0) return;
     
@@ -172,7 +172,7 @@ static void resolve_path(const char *src, char *dst)
         return;
     }
     
-    const char *disc_dir = TNP_CdDiscDir();
+    const char *disc_dir = Game_CdDiscDir();
     // eprintf("resolve_path: src='%s', disc_dir='%s', current_dir='%s'\n", src, disc_dir, current_directory);
     if (is_d_drive_path(current_directory)) {
 #ifdef _WIN32
