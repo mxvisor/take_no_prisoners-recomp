@@ -40,4 +40,15 @@
 /* a directory on the CD that tells a copy of the disc from an installed game */
 #define GAME_CD_MARKER "AVIS"
 
+/* the Win32 layer (SR-SDK runtime/win32/winapi): the game reads its keys through
+ * the BIOS queue and DirectInput, so the message pump must not deliver them too;
+ * its current directory starts on the CD; the "movies not found" check is
+ * answered Yes, so that a run without the movies goes on */
+#include <string.h>
+#define GAME_WINAPI_KEY_MESSAGES 0
+#define GAME_WINAPI_START_DIRECTORY "D:\\"
+#define GAME_WINAPI_MESSAGEBOX_ANSWER(text, caption) \
+    (((text) != NULL && strstr((text), "movies were not found") != NULL) ? 6 /* IDYES */ : \
+     ((text) != NULL && strstr((text), "DEFAULT") != NULL) ? 1 /* IDOK */ : 0)
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */

@@ -18,7 +18,7 @@ uint32_t CCALL auxGetDevCapsA_c(uint32_t a0, uint32_t a1, uint32_t a2);
 uint32_t CCALL auxGetNumDevs_c(void);
 uint32_t CCALL auxGetVolume_c(uint32_t a0, uint32_t a1);
 /* TNP-RuntimeGlue.c: call a guest stdcall procedure (guest address, argument count, guest-value arguments) */
-uint32_t CCALL TNP_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args);
+uint32_t CCALL Winapi_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args);
 
 uint32_t CCALL auxSetVolume_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL AVIFileExit_c(void);
@@ -179,11 +179,6 @@ uint32_t CCALL ws2_32_sendto_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a
 uint32_t CCALL ws2_32_socket_c(uint32_t a0, uint32_t a1, uint32_t a2);
 uint32_t CCALL ws2_32_WSACleanup_c(void);
 uint32_t CCALL ws2_32_WSAStartup_c(uint32_t a0, uint32_t a1);
-
-/* winmm.dll timer functions */
-uint32_t CCALL timeBeginPeriod_c(uint32_t uPeriod);
-uint32_t CCALL timeEndPeriod_c(uint32_t uPeriod);
-uint32_t CCALL timeGetDevCaps_c(uint32_t a0, uint32_t a1);
 
 #ifdef __cplusplus
 }

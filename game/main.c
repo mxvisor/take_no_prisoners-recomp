@@ -348,7 +348,7 @@ static void Game_Event_Loop(void)
 
             case SDL_KEYDOWN:
             case SDL_KEYUP:
-                if (!event.key.repeat && AppActive && AppInputFocus && !tnp_is_dinput_active())
+                if (!event.key.repeat && AppActive && AppInputFocus && !winapi_is_dinput_active())
                 {
                     if (((Game_KQueueWrite + 1) & (GAME_KQUEUE_LENGTH - 1)) == Game_KQueueRead)
                     {

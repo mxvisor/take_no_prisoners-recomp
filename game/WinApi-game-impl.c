@@ -23,7 +23,7 @@
  */
 
 /* Real behaviour for the Take No Prisoners Win32 imports that the copied
- * Septerra shim does not provide.  The generated WinApi-tnp.c holds weak
+ * Septerra shim does not provide.  The generated WinApi-game.c holds weak
  * stubs; every strong definition here overrides its stub.  Functions are
  * added as runtime testing demands.
  *
@@ -31,7 +31,7 @@
  * minus pointer_offset).  Arguments arrive as raw uint32_t, so convert with
  * GUEST_PTR / GUEST_VAL. */
 
-#include "WinApi-tnp.h"
+#include "WinApi-game.h"
 #include "WinApi.h"
 #include "Game_memory.h"
 #include "CLIB.h"
@@ -781,11 +781,11 @@ uint32_t CCALL midiStreamOpen_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t 
 #ifdef __cplusplus
 extern "C"
 #endif
-uint32_t TNP_DirectDrawEnumerate(uint32_t callback, uint32_t context);  /* WinApi-ddraw.c */
+uint32_t Winapi_DirectDrawEnumerate(uint32_t callback, uint32_t context);  /* WinApi-ddraw.c */
 
 uint32_t CCALL DirectDrawEnumerateA_c(uint32_t a0, uint32_t a1)
 {
-    return TNP_DirectDrawEnumerate(a0, a1);
+    return Winapi_DirectDrawEnumerate(a0, a1);
 }
 
 uint32_t CCALL GetWindowLongA_c(uint32_t a0, uint32_t a1)
@@ -980,7 +980,7 @@ uint32_t CCALL GetFileInformationByHandle_c(uint32_t a0, uint32_t a1)
 }
 
 /* Strong definitions for Win32 imports needed by recompiled code (asm bridges).
- * These override the weak stubs in WinApi-tnp.c. */
+ * These override the weak stubs in WinApi-game.c. */
 
 uint32_t CCALL AllocConsole_c(void)
 {

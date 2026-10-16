@@ -32,10 +32,10 @@ uint32_t security_cookie_ = 0;
 /* Referenced by WinApi-user32.c for controller input debouncing. */
 uint32_t SoundEngine_Counter = 0;
 
-EXTERNC uint32_t CCALL TNP_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args);
+EXTERNC uint32_t CCALL Winapi_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args);
 
 /* The window procedure is a guest function: enter it through the guest
-   procedure table (TNP_CallGuest), a plain tcall to its address would jump
+   procedure table (Winapi_CallGuest), a plain tcall to its address would jump
    into the data mapping. */
 EXTERNC uint32_t CCALL RunWndProc_asm(void *hwnd, uint32_t uMsg, uint32_t wParam, uint32_t lParam, uint32_t (*WndProc)(void *, uint32_t, uint32_t, uint32_t))
 {
@@ -49,7 +49,7 @@ EXTERNC uint32_t CCALL RunWndProc_asm(void *hwnd, uint32_t uMsg, uint32_t wParam
     args[2] = wParam;
     args[3] = lParam;
 
-    return TNP_CallGuest(PTR2REG(WndProc), 4, args);
+    return Winapi_CallGuest(PTR2REG(WndProc), 4, args);
 }
 
 /* Calls a guest (stdcall) procedure from C: pushes the arguments right to left
@@ -57,7 +57,7 @@ EXTERNC uint32_t CCALL RunWndProc_asm(void *hwnd, uint32_t uMsg, uint32_t wParam
    c_*_c2asm bridges -- supplies the return address slot itself, so the callee
    finds its arguments at [esp+4]. `func` and the arguments are guest values,
    i.e. pointers already converted with PTR2REG. Returns eax. */
-EXTERNC uint32_t CCALL TNP_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args)
+EXTERNC uint32_t CCALL Winapi_CallGuest(uint32_t func, unsigned int nargs, const uint32_t *args)
 {
     _cpu *cpu;
     uint32_t old_esp, old_ebx, old_ecx, old_edx, old_ebp, old_esi, old_edi, old_eflags, result;

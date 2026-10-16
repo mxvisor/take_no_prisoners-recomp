@@ -3,13 +3,13 @@
  *
  *  Every import resolves and every wrapper pops the correct number of
  *  stdcall arguments, so the port links. Each stub is weak: a strong
- *  definition in WinApi-tnp-impl.c overrides it. Added per function as
+ *  definition in WinApi-game-impl.c overrides it. Added per function as
  *  runtime testing demands.
  *
  *  Generated: 2026-10-08
  */
 
-#include "WinApi-tnp.h"
+#include "WinApi-game.h"
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>
@@ -1321,30 +1321,6 @@ TNP_STUB uint32_t CCALL ws2_32_WSAStartup_c(uint32_t a0, uint32_t a1)
     TNP_STUBLOG("ws2_32_WSAStartup");
     (void)a0; (void)a1;
     return 0;
-}
-
-/* timeBeginPeriod */
-uint32_t CCALL timeBeginPeriod_c(uint32_t uPeriod)
-{
-    TNP_STUBLOG("timeBeginPeriod");
-    (void)uPeriod;
-    return TIMERR_NOERROR;
-}
-
-/* timeEndPeriod */
-uint32_t CCALL timeEndPeriod_c(uint32_t uPeriod)
-{
-    TNP_STUBLOG("timeEndPeriod");
-    (void)uPeriod;
-    return TIMERR_NOERROR;
-}
-
-/* timeGetDevCaps */
-uint32_t CCALL timeGetDevCaps_c(uint32_t a0, uint32_t a1)
-{
-    TNP_STUBLOG("timeGetDevCaps");
-    (void)a0; (void)a1;
-    return TIMERR_NOERROR;
 }
 
 #ifdef __cplusplus
