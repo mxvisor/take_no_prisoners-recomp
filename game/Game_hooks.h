@@ -41,7 +41,7 @@
 #define GAME_CD_MARKER "AVIS"
 
 /* files that tell the game directory */
-#define GAME_DATA_MARKERS "TANK.RES", "TANK.INI", "TNP.VPK", "tnp.cfg"
+#define GAME_DATA_MARKERS "TNP.VPK", "tnp.cfg"
 
 /* the Win32 layer (SR-SDK runtime/win32/winapi): the game reads its keys through
  * the BIOS queue and DirectInput, so the message pump must not deliver them too;
