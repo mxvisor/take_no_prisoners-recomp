@@ -32,7 +32,7 @@
 
 #if defined(__ANDROID__)
 
-/* Mass Destruction, the keys TANK.INI sets by default:
+/* The keys the layout sends by default (it was made for a tank game):
  *   K_UP/DOWN/LEFT/RIGHT  arrows   drive
  *   K_T_LEFT / K_T_RIGHT  Z / C    turn the turret
  *   K_FIRE                X        fire

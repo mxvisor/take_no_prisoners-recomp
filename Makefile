@@ -80,9 +80,6 @@ portable-data:
 # Release archives in build/dist/: the port, its launchers/configs/readmes from
 # game/release/, plus the game data; per platform.
 #
-# TODO(TNP): game/release/ пока лежит в том виде, в каком его скопировали из
-# Mass Destruction (MassDestruction.sh/.cmd/.cfg и readme-*.txt) — это эталон
-# оформления. Пока под TNP не переписаны, cp ниже упадёт на отсутствии файлов.
 portable: linux windows portable-data
 	@echo "==> build/dist/take-no-prisoners-linux-x64"
 	rm -rf $(DIST)/take-no-prisoners-linux-x64

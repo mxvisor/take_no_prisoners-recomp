@@ -27,10 +27,10 @@
 ; callable host address here: the executable links with a fixed
 ; --Ttext-segment precisely so translated procs live at stable addresses, and
 ; llasm's own calling convention (fastcc on the single %_cpu* argument) makes
-; a bare indirect tail call through a register ABI-correct. MD-runtime.c uses
+; a bare indirect tail call through a register ABI-correct. the runtime uses
 ; this to actually run the guest's registered timer ISR from
 ; call_guest_interrupt_vector, instead of synthesizing an x86 interrupt frame
-; (which crashed -- see MD-runtime.c's comment there).
+; (which crashed -- see the runtime's comment there).
 
 include llasm.llinc
 
@@ -45,7 +45,7 @@ endp ; end procedure RunProcECX
 ; chains to "the previously installed handler" by overwriting its own return
 ; frame with the saved old vector and executing retf/iret into it -- real DOS
 ; always has *some* handler there (the BIOS's own default), never a null
-; pointer. MD-runtime.c seeds interrupt_vectors[] with this stub's address
+; pointer. the runtime seeds interrupt_vectors[] with this stub's address
 ; instead of leaving DOS_getvect's answer as 0, so that chain lands somewhere
 ; safe (it returns at once, as SR translates iretd -- see
 ; SR_full_llasm_instr.c's UD_Iiretd case) instead of jumping to address 0.
