@@ -837,21 +837,6 @@ uint32_t CCALL SetForegroundWindow_c(uint32_t a0)
     return 1;
 }
 
-/* Microseconds since the first call, plus one second.  The game keeps absolute times in
- * its own state and treats the gap to a zero-initialised "last time" as time passed, so
- * a clock that starts at the machine's uptime makes its first frame days long. */
-static uint64_t game_now_us(void)
-{
-    static uint64_t base;
-    struct timespec ts;
-    uint64_t now;
-
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    now = (uint64_t)ts.tv_sec * 1000000ULL + (uint64_t)ts.tv_nsec / 1000u;
-    if (base == 0) base = now;
-    return now - base + 1000000ULL;
-}
-
 uint32_t CCALL SystemParametersInfoA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     (void)a0; (void)a1; (void)a2; (void)a3;
@@ -862,58 +847,6 @@ uint32_t CCALL SetWindowTextA_c(uint32_t a0, uint32_t a1)
 {
     (void)a0; (void)a1;
     return 1;
-}
-
-/* Events.  The program is single-threaded, so an event is a flag: nothing else can set it
- * while it waits, and the only caller that blocks is bounded by its timeout. */
-uint32_t CCALL CreateEventA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
-{
-    handle h;
-
-    (void)a0; (void)a3; /* security attributes, name */
-
-    h = Winapi_AllocHandle();
-    if (h == NULL) return 0;
-
-    h->handle_type = HT_EVENT;
-    h->eh.manual_reset = (a1 != 0);
-    h->eh.signaled = (a2 != 0);
-
-    return GUEST_ADDR(h);
-}
-
-uint32_t CCALL SetEvent_c(uint32_t a0)
-{
-    handle h = (handle)GUEST_MEM(a0);
-
-    if (h == NULL || h->handle_type != HT_EVENT) return 0;
-    h->eh.signaled = 1;
-    return 1;
-}
-
-uint32_t CCALL ResetEvent_c(uint32_t a0)
-{
-    handle h = (handle)GUEST_MEM(a0);
-
-    if (h == NULL || h->handle_type != HT_EVENT) return 0;
-    h->eh.signaled = 0;
-    return 1;
-}
-
-uint32_t CCALL WaitForSingleObject_c(uint32_t a0, uint32_t a1)
-{
-    handle h = (handle)GUEST_MEM(a0);
-    uint64_t deadline = game_now_us() + (uint64_t)a1 * 1000;
-
-    if (h == NULL || h->handle_type != HT_EVENT) return 0xFFFFFFFFu; /* WAIT_FAILED */
-
-    while (!h->eh.signaled)
-    {
-        if (a1 != 0xFFFFFFFFu && game_now_us() >= deadline) return 0x102; /* WAIT_TIMEOUT */
-        usleep(1000);
-    }
-    if (!h->eh.manual_reset) h->eh.signaled = 0;
-    return 0; /* WAIT_OBJECT_0 */
 }
 
 uint32_t CCALL SetTimer_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
