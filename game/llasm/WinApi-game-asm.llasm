@@ -2,7 +2,7 @@
 ;;  Take No Prisoners Win32 import bridges, generated from the import table of tnp.exe
 ;;  (argc from the MinGW x86 headers) by SR-SDK/tools/gen_import_shim.py.
 ;;  Each proc pops its stdcall arguments before returning into the emulated caller.
-;;  Generated: 2026-10-16
+;;  Generated: 2026-10-17
 ;;
 
 include llasm.llinc
@@ -305,16 +305,6 @@ proc FindWindowA_asm2c public
 endp ; end procedure FindWindowA_asm2c
 
 ; (kernel32.dll)
-func FlushFileBuffers_c a0
-proc FlushFileBuffers_asm2c public
-
-        Call_Asm_Stack1 FlushFileBuffers_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure FlushFileBuffers_asm2c
-
-; (kernel32.dll)
 func FormatMessageA_c a0, a1, a2, a3, a4, a5, a6
 proc FormatMessageA_asm2c public
 
@@ -334,36 +324,6 @@ proc FreeConsole_asm2c public
 
 endp ; end procedure FreeConsole_asm2c
 
-; (kernel32.dll)
-func FreeEnvironmentStringsA_c a0
-proc FreeEnvironmentStringsA_asm2c public
-
-        Call_Asm_Stack1 FreeEnvironmentStringsA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure FreeEnvironmentStringsA_asm2c
-
-; (kernel32.dll)
-func FreeEnvironmentStringsW_c a0
-proc FreeEnvironmentStringsW_asm2c public
-
-        Call_Asm_Stack1 FreeEnvironmentStringsW_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure FreeEnvironmentStringsW_asm2c
-
-; (kernel32.dll)
-func GetACP_c
-proc GetACP_asm2c public
-
-        Call_Asm_Stack0 GetACP_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetACP_asm2c
-
 ; (user32.dll)
 func GetClientRect_c a0, a1
 proc GetClientRect_asm2c public
@@ -373,26 +333,6 @@ proc GetClientRect_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure GetClientRect_asm2c
-
-; (kernel32.dll)
-func GetCommandLineA_c
-proc GetCommandLineA_asm2c public
-
-        Call_Asm_Stack0 GetCommandLineA_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetCommandLineA_asm2c
-
-; (kernel32.dll)
-func GetCPInfo_c a0, a1
-proc GetCPInfo_asm2c public
-
-        Call_Asm_Stack2 GetCPInfo_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure GetCPInfo_asm2c
 
 ; (user32.dll)
 func GetDC_c a0
@@ -415,26 +355,6 @@ proc GetDriveTypeA_asm2c public
 endp ; end procedure GetDriveTypeA_asm2c
 
 ; (kernel32.dll)
-func GetEnvironmentStrings_c
-proc GetEnvironmentStrings_asm2c public
-
-        Call_Asm_Stack0 GetEnvironmentStrings_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetEnvironmentStrings_asm2c
-
-; (kernel32.dll)
-func GetEnvironmentStringsW_c
-proc GetEnvironmentStringsW_asm2c public
-
-        Call_Asm_Stack0 GetEnvironmentStringsW_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetEnvironmentStringsW_asm2c
-
-; (kernel32.dll)
 func GetExitCodeProcess_c a0, a1
 proc GetExitCodeProcess_asm2c public
 
@@ -445,16 +365,6 @@ proc GetExitCodeProcess_asm2c public
 endp ; end procedure GetExitCodeProcess_asm2c
 
 ; (kernel32.dll)
-func GetFileAttributesA_c a0
-proc GetFileAttributesA_asm2c public
-
-        Call_Asm_Stack1 GetFileAttributesA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetFileAttributesA_asm2c
-
-; (kernel32.dll)
 func GetFileInformationByHandle_c a0, a1
 proc GetFileInformationByHandle_asm2c public
 
@@ -463,46 +373,6 @@ proc GetFileInformationByHandle_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure GetFileInformationByHandle_asm2c
-
-; (kernel32.dll)
-func GetFileType_c a0
-proc GetFileType_asm2c public
-
-        Call_Asm_Stack1 GetFileType_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetFileType_asm2c
-
-; (kernel32.dll)
-func GetLocaleInfoA_c a0, a1, a2, a3
-proc GetLocaleInfoA_asm2c public
-
-        Call_Asm_Stack4 GetLocaleInfoA_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure GetLocaleInfoA_asm2c
-
-; (kernel32.dll)
-func GetLocaleInfoW_c a0, a1, a2, a3
-proc GetLocaleInfoW_asm2c public
-
-        Call_Asm_Stack4 GetLocaleInfoW_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure GetLocaleInfoW_asm2c
-
-; (kernel32.dll)
-func GetLocalTime_c a0
-proc GetLocalTime_asm2c public
-
-        Call_Asm_Stack1 GetLocalTime_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetLocalTime_asm2c
 
 ; (kernel32.dll)
 func GetLogicalDriveStringsA_c a0, a1
@@ -524,86 +394,6 @@ proc GetMenu_asm2c public
 
 endp ; end procedure GetMenu_asm2c
 
-; (kernel32.dll)
-func GetModuleFileNameA_c a0, a1, a2
-proc GetModuleFileNameA_asm2c public
-
-        Call_Asm_Stack3 GetModuleFileNameA_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure GetModuleFileNameA_asm2c
-
-; (kernel32.dll)
-func GetModuleHandleA_c a0
-proc GetModuleHandleA_asm2c public
-
-        Call_Asm_Stack1 GetModuleHandleA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetModuleHandleA_asm2c
-
-; (kernel32.dll)
-func GetOEMCP_c
-proc GetOEMCP_asm2c public
-
-        Call_Asm_Stack0 GetOEMCP_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetOEMCP_asm2c
-
-; (kernel32.dll)
-func GetProcAddress_c a0, a1
-proc GetProcAddress_asm2c public
-
-        Call_Asm_Stack2 GetProcAddress_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure GetProcAddress_asm2c
-
-; (kernel32.dll)
-func GetStartupInfoA_c a0
-proc GetStartupInfoA_asm2c public
-
-        Call_Asm_Stack1 GetStartupInfoA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetStartupInfoA_asm2c
-
-; (kernel32.dll)
-func GetStdHandle_c a0
-proc GetStdHandle_asm2c public
-
-        Call_Asm_Stack1 GetStdHandle_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetStdHandle_asm2c
-
-; (kernel32.dll)
-func GetStringTypeA_c a0, a1, a2, a3, a4
-proc GetStringTypeA_asm2c public
-
-        Call_Asm_Stack5 GetStringTypeA_c
-
-        Call_Asm_Return 5
-
-endp ; end procedure GetStringTypeA_asm2c
-
-; (kernel32.dll)
-func GetStringTypeW_c a0, a1, a2, a3
-proc GetStringTypeW_asm2c public
-
-        Call_Asm_Stack4 GetStringTypeW_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure GetStringTypeW_asm2c
-
 ; (gdi32.dll)
 func GetSystemPaletteEntries_c a0, a1, a2, a3
 proc GetSystemPaletteEntries_asm2c public
@@ -613,46 +403,6 @@ proc GetSystemPaletteEntries_asm2c public
         Call_Asm_Return 4
 
 endp ; end procedure GetSystemPaletteEntries_asm2c
-
-; (kernel32.dll)
-func GetSystemTime_c a0
-proc GetSystemTime_asm2c public
-
-        Call_Asm_Stack1 GetSystemTime_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetSystemTime_asm2c
-
-; (kernel32.dll)
-func GetTimeZoneInformation_c a0
-proc GetTimeZoneInformation_asm2c public
-
-        Call_Asm_Stack1 GetTimeZoneInformation_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetTimeZoneInformation_asm2c
-
-; (kernel32.dll)
-func GetUserDefaultLCID_c
-proc GetUserDefaultLCID_asm2c public
-
-        Call_Asm_Stack0 GetUserDefaultLCID_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetUserDefaultLCID_asm2c
-
-; (kernel32.dll)
-func GetVersion_c
-proc GetVersion_asm2c public
-
-        Call_Asm_Stack0 GetVersion_c
-
-        Call_Asm_Return 0
-
-endp ; end procedure GetVersion_asm2c
 
 ; (kernel32.dll)
 func GetVolumeInformationA_c a0, a1, a2, a3, a4, a5, a6, a7
@@ -683,106 +433,6 @@ proc GetWindowRect_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure GetWindowRect_asm2c
-
-; (kernel32.dll)
-func GlobalAlloc_c a0, a1
-proc GlobalAlloc_asm2c public
-
-        Call_Asm_Stack2 GlobalAlloc_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure GlobalAlloc_asm2c
-
-; (kernel32.dll)
-func GlobalFree_c a0
-proc GlobalFree_asm2c public
-
-        Call_Asm_Stack1 GlobalFree_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GlobalFree_asm2c
-
-; (kernel32.dll)
-func GlobalMemoryStatus_c a0
-proc GlobalMemoryStatus_asm2c public
-
-        Call_Asm_Stack1 GlobalMemoryStatus_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GlobalMemoryStatus_asm2c
-
-; (kernel32.dll)
-func GlobalSize_c a0
-proc GlobalSize_asm2c public
-
-        Call_Asm_Stack1 GlobalSize_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GlobalSize_asm2c
-
-; (kernel32.dll)
-func HeapAlloc_c a0, a1, a2
-proc HeapAlloc_asm2c public
-
-        Call_Asm_Stack3 HeapAlloc_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure HeapAlloc_asm2c
-
-; (kernel32.dll)
-func HeapCreate_c a0, a1, a2
-proc HeapCreate_asm2c public
-
-        Call_Asm_Stack3 HeapCreate_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure HeapCreate_asm2c
-
-; (kernel32.dll)
-func HeapDestroy_c a0
-proc HeapDestroy_asm2c public
-
-        Call_Asm_Stack1 HeapDestroy_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure HeapDestroy_asm2c
-
-; (kernel32.dll)
-func HeapFree_c a0, a1, a2
-proc HeapFree_asm2c public
-
-        Call_Asm_Stack3 HeapFree_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure HeapFree_asm2c
-
-; (kernel32.dll)
-func HeapReAlloc_c a0, a1, a2, a3
-proc HeapReAlloc_asm2c public
-
-        Call_Asm_Stack4 HeapReAlloc_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure HeapReAlloc_asm2c
-
-; (kernel32.dll)
-func HeapSize_c a0, a1, a2
-proc HeapSize_asm2c public
-
-        Call_Asm_Stack3 HeapSize_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure HeapSize_asm2c
 
 ; (msvfw32.dll)
 func ICClose_c a0
@@ -824,56 +474,6 @@ proc ICSendMessage_asm2c public
         Call_Asm_Return 4
 
 endp ; end procedure ICSendMessage_asm2c
-
-; (kernel32.dll)
-func IsBadCodePtr_c a0
-proc IsBadCodePtr_asm2c public
-
-        Call_Asm_Stack1 IsBadCodePtr_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure IsBadCodePtr_asm2c
-
-; (kernel32.dll)
-func IsBadReadPtr_c a0, a1
-proc IsBadReadPtr_asm2c public
-
-        Call_Asm_Stack2 IsBadReadPtr_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure IsBadReadPtr_asm2c
-
-; (kernel32.dll)
-func IsBadWritePtr_c a0, a1
-proc IsBadWritePtr_asm2c public
-
-        Call_Asm_Stack2 IsBadWritePtr_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure IsBadWritePtr_asm2c
-
-; (kernel32.dll)
-func IsValidCodePage_c a0
-proc IsValidCodePage_asm2c public
-
-        Call_Asm_Stack1 IsValidCodePage_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure IsValidCodePage_asm2c
-
-; (kernel32.dll)
-func IsValidLocale_c a0, a1
-proc IsValidLocale_asm2c public
-
-        Call_Asm_Stack2 IsValidLocale_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure IsValidLocale_asm2c
 
 ; (winmm.dll)
 func joyGetDevCapsA_c a0, a1, a2
@@ -934,46 +534,6 @@ proc LCMapStringW_asm2c public
         Call_Asm_Return 6
 
 endp ; end procedure LCMapStringW_asm2c
-
-; (kernel32.dll)
-func LoadLibraryA_c a0
-proc LoadLibraryA_asm2c public
-
-        Call_Asm_Stack1 LoadLibraryA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure LoadLibraryA_asm2c
-
-; (kernel32.dll)
-func LocalFree_c a0
-proc LocalFree_asm2c public
-
-        Call_Asm_Stack1 LocalFree_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure LocalFree_asm2c
-
-; (kernel32.dll)
-func lstrcpyA_c a0, a1
-proc lstrcpyA_asm2c public
-
-        Call_Asm_Stack2 lstrcpyA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure lstrcpyA_asm2c
-
-; (kernel32.dll)
-func lstrlenA_c a0
-proc lstrlenA_asm2c public
-
-        Call_Asm_Stack1 lstrlenA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure lstrlenA_asm2c
 
 ; (kernel32.dll)
 func MapViewOfFile_c a0, a1, a2, a3, a4
@@ -1136,16 +696,6 @@ proc MoveFileA_asm2c public
 endp ; end procedure MoveFileA_asm2c
 
 ; (kernel32.dll)
-func MultiByteToWideChar_c a0, a1, a2, a3, a4, a5
-proc MultiByteToWideChar_asm2c public
-
-        Call_Asm_Stack6 MultiByteToWideChar_c
-
-        Call_Asm_Return 6
-
-endp ; end procedure MultiByteToWideChar_asm2c
-
-; (kernel32.dll)
 func OpenFileMappingA_c a0, a1, a2
 proc OpenFileMappingA_asm2c public
 
@@ -1154,16 +704,6 @@ proc OpenFileMappingA_asm2c public
         Call_Asm_Return 3
 
 endp ; end procedure OpenFileMappingA_asm2c
-
-; (kernel32.dll)
-func OutputDebugStringA_c a0
-proc OutputDebugStringA_asm2c public
-
-        Call_Asm_Stack1 OutputDebugStringA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure OutputDebugStringA_asm2c
 
 ; (kernel32.dll)
 func PeekNamedPipe_c a0, a1, a2, a3, a4, a5
@@ -1286,16 +826,6 @@ proc SetConsoleTitleA_asm2c public
 endp ; end procedure SetConsoleTitleA_asm2c
 
 ; (kernel32.dll)
-func SetEndOfFile_c a0
-proc SetEndOfFile_asm2c public
-
-        Call_Asm_Stack1 SetEndOfFile_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure SetEndOfFile_asm2c
-
-; (kernel32.dll)
 func SetEnvironmentVariableA_c a0, a1
 proc SetEnvironmentVariableA_asm2c public
 
@@ -1325,16 +855,6 @@ proc SetForegroundWindow_asm2c public
 
 endp ; end procedure SetForegroundWindow_asm2c
 
-; (kernel32.dll)
-func SetHandleCount_c a0
-proc SetHandleCount_asm2c public
-
-        Call_Asm_Stack1 SetHandleCount_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure SetHandleCount_asm2c
-
 ; (user32.dll)
 func SetRect_c a0, a1, a2, a3, a4
 proc SetRect_asm2c public
@@ -1345,16 +865,6 @@ proc SetRect_asm2c public
 
 endp ; end procedure SetRect_asm2c
 
-; (kernel32.dll)
-func SetStdHandle_c a0, a1
-proc SetStdHandle_asm2c public
-
-        Call_Asm_Stack2 SetStdHandle_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure SetStdHandle_asm2c
-
 ; (user32.dll)
 func SetTimer_c a0, a1, a2, a3
 proc SetTimer_asm2c public
@@ -1364,16 +874,6 @@ proc SetTimer_asm2c public
         Call_Asm_Return 4
 
 endp ; end procedure SetTimer_asm2c
-
-; (kernel32.dll)
-func SetUnhandledExceptionFilter_c a0
-proc SetUnhandledExceptionFilter_asm2c public
-
-        Call_Asm_Stack1 SetUnhandledExceptionFilter_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure SetUnhandledExceptionFilter_asm2c
 
 ; (user32.dll)
 func SetWindowLongA_c a0, a1, a2
@@ -1426,16 +926,6 @@ proc TerminateProcess_asm2c public
 endp ; end procedure TerminateProcess_asm2c
 
 ; (kernel32.dll)
-func UnhandledExceptionFilter_c a0
-proc UnhandledExceptionFilter_asm2c public
-
-        Call_Asm_Stack1 UnhandledExceptionFilter_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure UnhandledExceptionFilter_asm2c
-
-; (kernel32.dll)
 func UnmapViewOfFile_c a0
 proc UnmapViewOfFile_asm2c public
 
@@ -1444,26 +934,6 @@ proc UnmapViewOfFile_asm2c public
         Call_Asm_Return 1
 
 endp ; end procedure UnmapViewOfFile_asm2c
-
-; (kernel32.dll)
-func VirtualAlloc_c a0, a1, a2, a3
-proc VirtualAlloc_asm2c public
-
-        Call_Asm_Stack4 VirtualAlloc_c
-
-        Call_Asm_Return 4
-
-endp ; end procedure VirtualAlloc_asm2c
-
-; (kernel32.dll)
-func VirtualFree_c a0, a1, a2
-proc VirtualFree_asm2c public
-
-        Call_Asm_Stack3 VirtualFree_c
-
-        Call_Asm_Return 3
-
-endp ; end procedure VirtualFree_asm2c
 
 ; (user32.dll)
 func WaitForInputIdle_c a0, a1
@@ -1484,16 +954,6 @@ proc WaitForSingleObject_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure WaitForSingleObject_asm2c
-
-; (kernel32.dll)
-func WideCharToMultiByte_c a0, a1, a2, a3, a4, a5, a6, a7
-proc WideCharToMultiByte_asm2c public
-
-        Call_Asm_Stack8 WideCharToMultiByte_c
-
-        Call_Asm_Return 8
-
-endp ; end procedure WideCharToMultiByte_asm2c
 
 ; (kernel32.dll)
 func WinExec_c a0, a1
