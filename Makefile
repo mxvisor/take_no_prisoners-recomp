@@ -42,9 +42,16 @@ obj:
 dist:
 	scons stage=dist
 
-# Native (Linux) build.
+# Native (Linux) build: the device follows the host -- pc64-linux on x86_64,
+# arm64-linux on aarch64 (game.py: no -m64 there, the aarch64 gcc rejects it).
+HOST_ARCH := $(shell uname -m)
+ifeq ($(HOST_ARCH),aarch64)
+LINUX_DEVICE := arm64-linux
+else
+LINUX_DEVICE := pc64-linux
+endif
 linux:
-	scons stage=bin device=pc64-linux -j$$(nproc)
+	scons stage=bin device=$(LINUX_DEVICE) -j$$(nproc)
 
 # Windows cross build. Separate from `linux`: two concurrent scons
 # invocations race on the shared build/ tree, so run them one at a time.
@@ -84,7 +91,7 @@ portable: linux windows portable-data
 	@echo "==> build/dist/take-no-prisoners-linux-x64"
 	rm -rf $(DIST)/take-no-prisoners-linux-x64
 	mkdir -p $(DIST)/take-no-prisoners-linux-x64
-	cp $(TOP)/build/bin/pc64-linux/take-no-prisoners $(DIST)/take-no-prisoners-linux-x64/
+	cp $(TOP)/build/bin/$(LINUX_DEVICE)/take-no-prisoners $(DIST)/take-no-prisoners-linux-x64/
 	cp $(RELEASE)/linux/TakeNoPrisoners.sh $(DIST)/take-no-prisoners-linux-x64/
 	cp $(RELEASE)/linux/TakeNoPrisoners.cfg $(DIST)/take-no-prisoners-linux-x64/
 	cp $(RELEASE)/linux/x64/readme-Linux.txt $(DIST)/take-no-prisoners-linux-x64/
@@ -138,7 +145,7 @@ test:
 	@echo "==> Test: clean + build + verify"
 	$(MAKE) clean >/dev/null
 	$(MAKE) linux >/dev/null
-	@test -f build/bin/pc64-linux/take-no-prisoners && echo "OK: binary exists"
+	@test -f build/bin/$(LINUX_DEVICE)/take-no-prisoners && echo "OK: binary exists"
 
 help:
 	@echo "Targets:"
@@ -148,7 +155,7 @@ help:
 	@echo "  recomp         stage 2"
 	@echo "  gen            stage 3"
 	@echo "  obj            stage 4"
-	@echo "  linux          build the native Linux binary (pc64-linux)"
+	@echo "  linux          build the native Linux binary (pc64-linux / arm64-linux)"
 	@echo "  dist           stage 6 (if implemented)"
 	@echo "  windows        build the Windows cross target (pc64-windows)"
 	@echo "  portable       release archives in build/dist/ (port + game data)"
