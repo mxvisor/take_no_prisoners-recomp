@@ -331,23 +331,6 @@ uint32_t CCALL GetSystemPaletteEntries_c(uint32_t a0, uint32_t a1, uint32_t a2, 
     return 0;
 }
 
-uint32_t CCALL joyGetDevCapsA_c(uint32_t a0, uint32_t a1, uint32_t a2)
-{
-    (void)a0; (void)a1; (void)a2;
-    return 0;
-}
-
-uint32_t CCALL joyGetNumDevs_c(void)
-{
-    return 0;
-}
-
-uint32_t CCALL joyGetPosEx_c(uint32_t a0, uint32_t a1)
-{
-    (void)a0; (void)a1;
-    return 0;
-}
-
 uint32_t CCALL LCMapStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
 {
     (void)a0; (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
