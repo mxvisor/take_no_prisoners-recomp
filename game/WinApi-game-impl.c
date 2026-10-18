@@ -57,48 +57,6 @@ extern "C" {
 #define GUEST_ADDR(p) ((uint32_t)(uintptr_t)(p))
 #endif
 
-/* --------------------------------------------------------------- registry */
-
-uint32_t CCALL RegOpenKeyExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4)
-{
-    (void)a0; (void)a2; (void)a3;
-    /* The only key the game reads is its DirectPlay application key, which
-     * carries PakDirs (where the CD's directories are). Any other key: absent. */
-    if (a1 == 0 || a4 == 0 || strstr((const char *)GUEST_MEM(a1), "Take No Prisoners") == NULL) return 2; /* ERROR_FILE_NOT_FOUND */
-    *(uint32_t *)GUEST_MEM(a4) = 0x7e600001u; /* fake HKEY */
-    return 0;
-}
-
-uint32_t CCALL RegQueryValueExA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5)
-{
-    const char *name = a1 ? (const char *)GUEST_MEM(a1) : "";
-    const char *val;
-    size_t len;
-    (void)a0; (void)a2;
-    if (strcmp(name, "PakDirs") != 0) return 2;
-    /* Space-separated directories searched for game files (the installed
-     * directory). The game also auto-registers TNP.VPK and maps.vpk.
-     * GAME_PAKDIRS overrides. */
-    val = getenv("GAME_PAKDIRS");
-    if (val == NULL) val = "tnp tnp.vpk";
-    len = strlen(val) + 1;
-    if (a5 == 0) return 87; /* ERROR_INVALID_PARAMETER */
-    if (a4 != 0)
-    {
-        if (*(uint32_t *)GUEST_MEM(a5) < len) { *(uint32_t *)GUEST_MEM(a5) = (uint32_t)len; return 234; /* ERROR_MORE_DATA */ }
-        memcpy(GUEST_MEM(a4), val, len);
-    }
-    *(uint32_t *)GUEST_MEM(a5) = (uint32_t)len;
-    if (a3 != 0) *(uint32_t *)GUEST_MEM(a3) = 1; /* REG_SZ */
-    return 0;
-}
-
-uint32_t CCALL RegCloseKey_c(uint32_t a0)
-{
-    (void)a0;
-    return 0;
-}
-
 /* The Mplayer client and the like: nothing to start here.  The command goes
  * to the log; ERROR_FILE_NOT_FOUND is what Windows returns without it. */
 uint32_t CCALL WinExec_c(uint32_t a0, uint32_t a1)
@@ -116,16 +74,6 @@ uint32_t CCALL midiStreamOpen_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t 
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
     if (a0 != 0) *(uint32_t *)GUEST_MEM(a0) = 0;
     return 6; /* MMSYSERR_NODRIVER */
-}
-
-#ifdef __cplusplus
-extern "C"
-#endif
-uint32_t Winapi_DirectDrawEnumerate(uint32_t callback, uint32_t context);  /* WinApi-ddraw.c */
-
-uint32_t CCALL DirectDrawEnumerateA_c(uint32_t a0, uint32_t a1)
-{
-    return Winapi_DirectDrawEnumerate(a0, a1);
 }
 
 uint32_t CCALL GetWindowLongA_c(uint32_t a0, uint32_t a1)

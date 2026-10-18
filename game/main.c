@@ -46,6 +46,7 @@
 #include "touchgamepad.h"
 #include "WinApi-kernel32.h"
 #include "WinApi-dinput.h"
+#include "WinApi-registry.h"
 
 #if defined(_WIN32)
 #include <windows.h>
@@ -379,6 +380,14 @@ static int Game_Run(int argc, char *argv[])
 
     Game_SetMainArgs(argc, argv);
     Winapi_SetCommandLine(argc, argv);
+    {
+        /* the only key the game reads is its DirectPlay application key: PakDirs, the
+         * space-separated directories searched for game files (the installed directory);
+         * the game also auto-registers TNP.VPK and maps.vpk.  GAME_PAKDIRS overrides. */
+        const char *pakdirs = getenv("GAME_PAKDIRS");
+        Winapi_RegistrySetString("HKLM\\SOFTWARE\\Microsoft\\DirectPlay\\Applications\\Take No Prisoners", "PakDirs",
+                                 (pakdirs != NULL) ? pakdirs : "tnp tnp.vpk");
+    }
     Game_Event_Loop();
 
     Game_RuntimeDeinit();
