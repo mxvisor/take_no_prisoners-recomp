@@ -4,10 +4,6 @@ OUTER := $(abspath $(TOP)/..)
 DIST := $(TOP)/build/dist
 RELEASE := $(TOP)/game/release
 PORTABLE_DATA := $(DIST)/portable
-# cue-лист диска: если его нет, portable_cd.py делает его из image= (TNP.mds)
-# через SR-SDK/tools/image/image.py.
-CUE := $(OUTER)/TNP.cue
-GAME_DATA := $(OUTER)/program_files
 ANDROID_SDK := $(shell sed -n 's/^sdk.dir=//p' $(TOP)/android/local.properties)
 ANDROID_NDK_HOME ?= $(lastword $(sort $(wildcard $(ANDROID_SDK)/ndk/*)))
 ANDROID_JDK := $(ANDROID_SDK)/jdk
@@ -78,10 +74,8 @@ portable-data:
 	else \
 		command -v python3 >/dev/null || { echo "python3 not found"; exit 1; }; \
 		command -v ffmpeg >/dev/null || { echo "ffmpeg not found"; exit 1; }; \
-		test -f "$(CUE)" || { echo "CD image not found: $(CUE)"; exit 1; }; \
-		test -f "$(GAME_DATA)/tnp.exe" || { echo "game data not found: $(GAME_DATA)"; exit 1; }; \
-		echo "==> Portable data: making $(PORTABLE_DATA) from $(CUE) (ogg)"; \
-		python3 $(TOP)/SR-SDK/tools/portable_cd.py "$(PORTABLE_DATA)" --cfg $(TOP)/game/portable.cfg --cue "$(CUE)" --audio ogg --quality 6; \
+		echo "==> Portable data: making $(PORTABLE_DATA) from the disc of game/portable.cfg (ogg)"; \
+		python3 $(TOP)/SR-SDK/tools/portable_cd.py "$(PORTABLE_DATA)" --cfg $(TOP)/game/portable.cfg --audio ogg --quality 6; \
 	fi
 
 # Release archives in build/dist/: the port, its launchers/configs/readmes from

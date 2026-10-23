@@ -40,8 +40,9 @@
  * started from; they are renamed in one step) */
 #define GAME_ENV(name) "TNP_" name
 
-/* a directory on the CD that tells a copy of the disc from an installed game */
-#define GAME_CD_MARKER "AVIS"
+/* a directory that tells the portable copy of the disc (build/dist/portable: the
+ * installed layout and AUDIO/ with the cue sheet of the tracks) */
+#define GAME_CD_MARKER "AUDIO"
 
 /* files that tell the game directory */
 #define GAME_DATA_MARKERS "TNP.VPK", "tnp.cfg"
