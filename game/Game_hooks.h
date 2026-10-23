@@ -30,6 +30,9 @@
 /* argv[0] of the guest's main: the original's file name */
 #define GAME_MAIN_FILENAME "tnp.exe"
 
+#define GAME_CONFIG_FILENAME "TakeNoPrisoners.cfg"
+#define GAME_LOG_FILE "take-no-prisoners.log"
+
 /* the game's name in the port's messages */
 #define GAME_NAME "Take No Prisoners"
 /* the port's environment variables: GAME_ENV("DATA_DIR") is $GAME_DATA_DIR
@@ -57,5 +60,9 @@
 /* Game_eventloop.c: while DirectInput is active the game reads keys by itself */
 #include "WinApi-dinput.h"
 #define GAME_KEYBOARD_BLOCKED() winapi_is_dinput_active()
+
+/* Game_winmain.c: after the winapi layer is up (WinApi-game-impl.c) */
+void Game_WinStart(void);
+#define GAME_WIN_START() Game_WinStart()
 
 #endif /* _GAME_HOOKS_H_INCLUDED_ */

@@ -35,6 +35,8 @@
 #include "WinApi.h"
 #include "Game_memory.h"
 #include "CLIB.h"
+#include "Game_runtime.h"
+#include "WinApi-registry.h"
 
 #include <ctype.h>
 #include <stdint.h>
@@ -571,3 +573,15 @@ uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, ui
 #ifdef __cplusplus
 }
 #endif
+
+void Game_WinStart(void)
+{
+    fprintf(stderr, "Game_RuntimeInit complete, data_root='%s'\n", Game_DataRoot());
+
+    /* the only key the game reads is its DirectPlay application key: PakDirs, the
+     * space-separated directories searched for game files (the installed directory);
+     * the game also auto-registers TNP.VPK and maps.vpk.  GAME_PAKDIRS overrides. */
+    const char *pakdirs = getenv("GAME_PAKDIRS");
+    Winapi_RegistrySetString("HKLM\\SOFTWARE\\Microsoft\\DirectPlay\\Applications\\Take No Prisoners", "PakDirs",
+                             (pakdirs != NULL) ? pakdirs : "tnp tnp.vpk");
+}
