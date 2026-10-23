@@ -9,6 +9,5 @@ ENVP=TNP
 DATA_DEFAULT="$GAME_REPO/../program_files"
 CD_DEFAULT="$GAME_REPO/../iso/iso_unpacked"      # D: = the unpacked disc (CDDATA)
 WIN_EXE=tnp.exe
-WINE_NAME=take-no-prisoners-wine
 
 run_orig_wine "$@"

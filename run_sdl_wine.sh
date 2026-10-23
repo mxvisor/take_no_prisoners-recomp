@@ -9,7 +9,6 @@ PROG=take-no-prisoners
 ENVP=TNP
 DATA_DEFAULT="$GAME_REPO/../program_files"
 DATA_MARKER=TNP.VPK
-WINE_NAME=take-no-prisoners-wine
 source "$GAME_REPO/tools/run_prepare.sh"
 
 run_wine "$@"
