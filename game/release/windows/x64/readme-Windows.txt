@@ -25,7 +25,7 @@ Put files from this archive into the installed game's directory
 2) copy the files from this archive into the game's directory
 3) put an image of the CD into the directory CD in the game's directory
    (see "The CD")
-4) run the game using TakeNoPrisoners.cmd
+4) run the game: take-no-prisoners.exe in the game's directory
 
 
 The CD
@@ -54,7 +54,7 @@ the file the game plays with sound and music.
 
 The environment variables are:
 TNP_CD_IMAGE    the CD's cue sheet (see "The CD")
-TNP_DATA_DIR    the game's directory, when the game is not started from it
+TNP_DATA_DIR    the game's directory, when it is not the program's own
 TNP_WRITE_ROOT  where the files the game writes go (see "Saved games")
 TNP_NOSOUND=1   no digital sound (=0: sound, whatever the file says)
 TNP_NOMUSIC=1   no music (=0: music, whatever the file says)

@@ -7,8 +7,6 @@ source "$GAME_REPO/SR-SDK/tools/run_common.sh"
 
 PROG=take-no-prisoners
 ENVP=TNP
-DATA_DEFAULT="$GAME_REPO/build/dist/portable"     # make portable-data: the disc as game/portable.cfg installs it
 DATA_MARKER=TNP.VPK
-source "$GAME_REPO/tools/run_prepare.sh"
 
 run_wine "$@"
