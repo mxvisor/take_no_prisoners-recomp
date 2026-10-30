@@ -30,8 +30,6 @@
 /* argv[0] of the guest's main: the original's file name */
 #define GAME_MAIN_FILENAME "tnp.exe"
 
-#define GAME_CONFIG_FILENAME "TakeNoPrisoners.cfg"
-#define GAME_LOG_FILE "take-no-prisoners.log"
 
 /* the game's name in the port's messages */
 #define GAME_NAME "Take No Prisoners"
