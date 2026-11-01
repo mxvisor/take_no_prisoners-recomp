@@ -49,6 +49,8 @@ enum {
     GP_TAB,       /*  9 */
     GP_ENTER,     /* 10 */
     GP_ESC,       /* 11 */
+    GP_YES,       /* 12 */
+    GP_NO,        /* 13 */
     GP_NBUTTONS
 };
 
@@ -70,6 +72,9 @@ static GPButton gp_buttons[GP_NBUTTONS] = {
     {0,0,0,0, SDLK_TAB,     0, "TAB",  GP_BLUE, -1},
     {0,0,0,0, SDLK_RETURN,  0, "\r",   GP_BLUE, -1},
     {0,0,0,0, SDLK_ESCAPE,  0, "ESC",  GP_BLUE, -1},
+    /* the answers to the game's questions */
+    {0,0,0,0, SDLK_y,       0, "Y",    GP_GREY, -1},
+    {0,0,0,0, SDLK_n,       0, "N",    GP_GREY, -1},
 };
 
 static void gp_layout(int W, int H)
@@ -96,6 +101,13 @@ static void gp_layout(int W, int H)
         gp_buttons[GP_ESC].x = x0 + 2 * (S + gap);
         gp_buttons[GP_ESC].y = m;
     }
+
+    /* the answers in the top left corner */
+    gp_buttons[GP_YES].w = gp_buttons[GP_NO].w = S * 2 / 3;
+    gp_buttons[GP_YES].h = gp_buttons[GP_NO].h = S * 2 / 3;
+    gp_buttons[GP_YES].x = m;
+    gp_buttons[GP_NO].x = m + S * 2 / 3 + gap;
+    gp_buttons[GP_YES].y = gp_buttons[GP_NO].y = m;
 
     /* left: turret row above the drive row */
     padx = m;
