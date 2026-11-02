@@ -67,4 +67,8 @@
 void Game_WinStart(void);
 #define GAME_WIN_START() Game_WinStart()
 
+/* the display mode the game asks for: its window's rectangle for GetClientRect and GetWindowRect */
+#define GAME_WINDOW_WIDTH 640
+#define GAME_WINDOW_HEIGHT 480
+
 #endif /* _GAME_HOOKS_H_INCLUDED_ */

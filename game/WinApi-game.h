@@ -45,7 +45,6 @@ uint32_t CCALL FillRect_c(uint32_t a0, uint32_t a1, uint32_t a2);
 uint32_t CCALL FindWindowA_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL FormatMessageA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6);
 uint32_t CCALL FreeConsole_c(void);
-uint32_t CCALL GetClientRect_c(uint32_t a0, uint32_t a1);
 
 uint32_t CCALL GetDC_c(uint32_t a0);
 uint32_t CCALL GetExitCodeProcess_c(uint32_t a0, uint32_t a1);
@@ -53,7 +52,6 @@ uint32_t CCALL GetFileInformationByHandle_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL GetMenu_c(uint32_t a0);
 uint32_t CCALL GetSystemPaletteEntries_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 uint32_t CCALL GetWindowLongA_c(uint32_t a0, uint32_t a1);
-uint32_t CCALL GetWindowRect_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL ICClose_c(uint32_t a0);
 uint32_t CCALL ICDecompress_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
 uint32_t CCALL ICLocate_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);

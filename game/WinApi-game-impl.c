@@ -58,30 +58,6 @@ extern "C" {
 #define GUEST_ADDR(p) ((uint32_t)(uintptr_t)(p))
 #endif
 
-uint32_t CCALL GetClientRect_c(uint32_t a0, uint32_t a1)
-{
-    (void)a0;
-    if (a1 != 0)
-    {
-        uint32_t *r = (uint32_t*)GUEST_MEM(a1);
-        r[0] = r[1] = r[4] = r[5] = 0;
-        r[2] = 640; r[3] = 480;
-    }
-    return 1;
-}
-
-uint32_t CCALL GetWindowRect_c(uint32_t a0, uint32_t a1)
-{
-    (void)a0;
-    if (a1 != 0)
-    {
-        uint32_t *r = (uint32_t*)GUEST_MEM(a1);
-        r[0] = r[1] = r[4] = r[5] = 0;
-        r[2] = 640; r[3] = 480;
-    }
-    return 1;
-}
-
 #ifdef __cplusplus
 }
 #endif
