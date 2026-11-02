@@ -38,7 +38,6 @@
 #include "Game_runtime.h"
 #include "WinApi-registry.h"
 
-#include <ctype.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -80,50 +79,6 @@ uint32_t CCALL GetWindowRect_c(uint32_t a0, uint32_t a1)
         r[0] = r[1] = r[4] = r[5] = 0;
         r[2] = 640; r[3] = 480;
     }
-    return 1;
-}
-
-/* Drives: C: is the hard disk, D: the game CD */
-
-/* GetDriveTypeA */
-uint32_t CCALL GetDriveTypeA_c(uint32_t a0)
-{
-    const char *p = (const char *)GUEST_MEM(a0);
-    fprintf(stderr, "GetDriveTypeA_c: %s\n", p ? p : "(null)");
-    fprintf(stdout, ">>> GetDriveTypeA_c: '%s'\n", p ? p : "(null)");
-    fflush(stdout);
-    if (p == NULL) return 1;
-    switch (toupper((unsigned char)p[0])) {
-        case 'C': return 3; /* DRIVE_FIXED */
-        case 'D': return 5; /* DRIVE_CDROM */
-        default: return 1;  /* DRIVE_NO_ROOT_DIR */
-    }
-}
-
-/* GetLogicalDriveStringsA */
-uint32_t CCALL GetLogicalDriveStringsA_c(uint32_t a0, uint32_t a1)
-{
-    static const char drives[] = "C:\\\0D:\\\0";
-    fprintf(stderr, "GetLogicalDriveStringsA_c: a0=%u, a1=%u\n", a0, a1);
-    if (a1 == 0 || a0 < sizeof(drives)) return (uint32_t)sizeof(drives);
-    memcpy(GUEST_MEM(a1), drives, sizeof(drives));
-    ((char *)GUEST_MEM(a1))[sizeof(drives)] = 0;
-    return (uint32_t)(sizeof(drives) - 1);
-}
-
-/* GetVolumeInformationA */
-uint32_t CCALL GetVolumeInformationA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7)
-{
-    const char *root = a0 ? (const char *)GUEST_MEM(a0) : "";
-    fprintf(stdout, ">>> GetVolumeInformationA_c: root='%s'\n", root);
-    fflush(stdout);
-    fprintf(stderr, "GetVolumeInformationA_c: root='%s'\n", root);
-    if (toupper((unsigned char)root[0]) != 'D') { Winapi_SetLastError(3); return 0; }
-    if (a1 && a2) { strncpy((char *)GUEST_MEM(a1), "TNP", a2); ((char *)GUEST_MEM(a1))[a2 - 1] = 0; }
-    if (a3) *(uint32_t *)GUEST_MEM(a3) = 0x07B20100u;  /* Original CD serial number */
-    if (a4) *(uint32_t *)GUEST_MEM(a4) = 255;
-    if (a5) *(uint32_t *)GUEST_MEM(a5) = 0x1; /* FS_CASE_IS_PRESERVED */
-    if (a6 && a7) { strncpy((char *)GUEST_MEM(a6), "CDFS", a7); ((char *)GUEST_MEM(a6))[a7 - 1] = 0; }
     return 1;
 }
 

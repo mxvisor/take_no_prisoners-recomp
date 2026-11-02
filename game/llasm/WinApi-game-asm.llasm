@@ -2,7 +2,7 @@
 ;;  Take No Prisoners Win32 import bridges, generated from the import table of tnp.exe
 ;;  (argc from the MinGW x86 headers) by SR-SDK/tools/gen_import_shim.py.
 ;;  Each proc pops its stdcall arguments before returning into the emulated caller.
-;;  Generated: 2026-10-17
+;;  Generated: 2026-11-02
 ;;
 
 include llasm.llinc
@@ -345,16 +345,6 @@ proc GetDC_asm2c public
 endp ; end procedure GetDC_asm2c
 
 ; (kernel32.dll)
-func GetDriveTypeA_c a0
-proc GetDriveTypeA_asm2c public
-
-        Call_Asm_Stack1 GetDriveTypeA_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure GetDriveTypeA_asm2c
-
-; (kernel32.dll)
 func GetExitCodeProcess_c a0, a1
 proc GetExitCodeProcess_asm2c public
 
@@ -373,16 +363,6 @@ proc GetFileInformationByHandle_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure GetFileInformationByHandle_asm2c
-
-; (kernel32.dll)
-func GetLogicalDriveStringsA_c a0, a1
-proc GetLogicalDriveStringsA_asm2c public
-
-        Call_Asm_Stack2 GetLogicalDriveStringsA_c
-
-        Call_Asm_Return 2
-
-endp ; end procedure GetLogicalDriveStringsA_asm2c
 
 ; (user32.dll)
 func GetMenu_c a0
@@ -403,16 +383,6 @@ proc GetSystemPaletteEntries_asm2c public
         Call_Asm_Return 4
 
 endp ; end procedure GetSystemPaletteEntries_asm2c
-
-; (kernel32.dll)
-func GetVolumeInformationA_c a0, a1, a2, a3, a4, a5, a6, a7
-proc GetVolumeInformationA_asm2c public
-
-        Call_Asm_Stack8 GetVolumeInformationA_c
-
-        Call_Asm_Return 8
-
-endp ; end procedure GetVolumeInformationA_asm2c
 
 ; (user32.dll)
 func GetWindowLongA_c a0, a1

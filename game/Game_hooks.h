@@ -41,6 +41,9 @@
 /* a directory that tells the portable copy of the disc (build/dist/portable: the
  * installed layout and AUDIO/ with the cue sheet of the tracks) */
 #define GAME_CD_MARKER "AUDIO"
+/* the volume of the disc: its label (for the copy in a directory) and serial number */
+#define GAME_CD_VOLUME_LABEL "TNP"
+#define GAME_CD_VOLUME_SERIAL 0x07B20100u
 
 /* files that tell the game directory */
 #define GAME_DATA_MARKERS "TNP.VPK", "tnp.cfg"
