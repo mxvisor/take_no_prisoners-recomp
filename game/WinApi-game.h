@@ -61,7 +61,6 @@ uint32_t CCALL ICSendMessage_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a
 uint32_t CCALL KillTimer_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL LCMapStringA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
 uint32_t CCALL LCMapStringW_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5);
-uint32_t CCALL MapViewOfFile_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4);
 uint32_t CCALL mciGetErrorStringA_c(uint32_t a0, uint32_t a1, uint32_t a2);
 uint32_t CCALL mciSendCommandA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 uint32_t CCALL midiOutPrepareHeader_c(uint32_t a0, uint32_t a1, uint32_t a2);
@@ -101,7 +100,6 @@ uint32_t CCALL SetWindowPos_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3
 uint32_t CCALL SetWindowTextA_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL SystemParametersInfoA_c(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 uint32_t CCALL TerminateProcess_c(uint32_t a0, uint32_t a1);
-uint32_t CCALL UnmapViewOfFile_c(uint32_t a0);
 uint32_t CCALL WaitForInputIdle_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL WaitForSingleObject_c(uint32_t a0, uint32_t a1);
 uint32_t CCALL WinExec_c(uint32_t a0, uint32_t a1);

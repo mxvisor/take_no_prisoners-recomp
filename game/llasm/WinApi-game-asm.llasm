@@ -505,16 +505,6 @@ proc LCMapStringW_asm2c public
 
 endp ; end procedure LCMapStringW_asm2c
 
-; (kernel32.dll)
-func MapViewOfFile_c a0, a1, a2, a3, a4
-proc MapViewOfFile_asm2c public
-
-        Call_Asm_Stack5 MapViewOfFile_c
-
-        Call_Asm_Return 5
-
-endp ; end procedure MapViewOfFile_asm2c
-
 ; (winmm.dll)
 func mciGetErrorStringA_c a0, a1, a2
 proc mciGetErrorStringA_asm2c public
@@ -894,16 +884,6 @@ proc TerminateProcess_asm2c public
         Call_Asm_Return 2
 
 endp ; end procedure TerminateProcess_asm2c
-
-; (kernel32.dll)
-func UnmapViewOfFile_c a0
-proc UnmapViewOfFile_asm2c public
-
-        Call_Asm_Stack1 UnmapViewOfFile_c
-
-        Call_Asm_Return 1
-
-endp ; end procedure UnmapViewOfFile_asm2c
 
 ; (user32.dll)
 func WaitForInputIdle_c a0, a1
