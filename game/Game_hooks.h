@@ -31,6 +31,9 @@
 #define GAME_MAIN_FILENAME "tnp.exe"
 
 
+/* the game offers its Direct3D modes (IDirect3D from IDirectDraw), drawn with OpenGL (d3d_gl=yes in game.cfg) */
+#define GAME_DIRECT3D 1
+
 /* the game's name in the port's messages */
 #define GAME_NAME "Take No Prisoners"
 /* the port's environment variables: GAME_ENV("DATA_DIR") is $GAME_DATA_DIR
