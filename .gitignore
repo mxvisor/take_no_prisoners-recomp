@@ -8,17 +8,11 @@
 /*.EXE
 /*.exe
 /*.iso
-tools/*.iso
 
 # игровые данные — ../iso (вне репозитория), tnp.z распаковывается в build/disc;
 # паттерн нужен, если файлы вдруг положат внутрь
 tnp.exe
 TNP.VPK
-
-# снимки и состояние прогонов
-tools/shots/
-tools/dosbox-overlay/
-tools/dosbox-tnp.conf
 
 # Android: локальный путь SDK; всё генерируемое (нативные .so, игровые данные,
 # результат gradle) лежит в /build/ и уже игнорируется.
