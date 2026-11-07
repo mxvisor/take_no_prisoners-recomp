@@ -1,0 +1,99 @@
+# Take No Prisoners — a native port by static recompilation
+
+A native port of the Windows game *Take No Prisoners* to Linux, Windows and Android. The
+original `tnp.exe` is statically recompiled with [SR](https://github.com/M-HT/SR): every
+instruction of the game becomes native code, and the game runs its own logic as it did in
+Windows. What Windows and DirectX gave it comes from the port's runtime,
+[SR-SDK](SR-SDK/README.md), on SDL2 and OpenGL.
+
+The port is a work in progress: the game starts and plays, with known bugs.
+
+No game data is included. The build and the game need your own copy of the game's CD.
+
+## The original
+
+| | |
+|---|---|
+| Game | *Take No Prisoners*, a top-down action game in a post-apocalyptic city |
+| Developer | Raven Software |
+| Publisher | Red Orb Entertainment (Broderbund) |
+| Year | 1997 |
+| Platform | Windows 95, DirectX, CD-ROM |
+| Executable | `tnp.exe`, a PE32 GUI program: Microsoft Visual C++ |
+| Graphics | DirectDraw, software modes (ModeX, Filtered, Emulated, Windowed); a "3D Mode" on Direct3D (`IDirect3D`, version 1) |
+| Sound | DirectSound |
+| Music | the CD's audio tracks |
+| Movies | AVI (Video for Windows: `AVIFIL32`, `MSVFW32`) |
+| Input | DirectInput: keyboard, mouse |
+| Network | DirectPlay, WinSock |
+
+## How the port works
+
+- **Recompilation.** SR's Win32 recompiler (SRW) translates `tnp.exe` into llasm, an
+  intermediate language. SR-SDK lowers it to LLVM IR, and LLVM compiles it for x86-64 and
+  arm64.
+- **Win32 runtime** (SR-SDK `runtime/win32`): the windows and messages, the files, the
+  registry, the CD drive and its volume, DirectDraw, DirectSound, DirectInput, and the AVI
+  movies (the AVI file and video decompressor interfaces).
+- **Direct3D** (SR-SDK `WinApi-d3d.c`, `d3d_gl=yes`): the game's 3D modes, offered in its
+  "Choose Mode" list, are drawn with OpenGL (OpenGL ES 3 on Android).
+
+## What works
+
+- The game starts, shows its movies and menus, and plays in its software and its 3D
+  modes, with sound and CD music.
+- Linux (x86-64, arm64), Windows (x86-64; it also runs under Wine); Android (arm64) builds.
+- The port's panel (F12): the size of the picture, the window or the full screen, the
+  frame rate, the gamepad, and the port's settings, saved at once in
+  `take-no-prisoners.cfg`.
+
+## Not done yet
+
+- Known bugs of the port, to be fixed one by one.
+- Modes above 800×600 and a higher internal resolution for the 3D mode (planned as mods,
+  off by default).
+- Network play: DirectPlay answers "unsupported".
+- The game's MIDI music option (off by default): no MIDI device yet.
+- No on-screen buttons on Android yet.
+
+## Building
+
+Requirements: Python 3, SCons, GCC or Clang, LLVM's `opt` and `llc`, SDL2 and SDL2_mixer;
+MinGW-w64 for Windows; the Android SDK and NDK for Android (see
+[SR-SDK's README](SR-SDK/README.md#requirements)).
+
+The recompiler reads `tnp.exe` from the CD (it is packed in the installer's `tnp.z`, which
+the build unpacks), so the image is needed for the build as well. Put it where `image=` of
+[`game/portable.cfg`](game/portable.cfg) points, beside the repository: `../iso/TNP.mds`
+(an Alcohol 120% image, with its `.mdf`). The build checks the executable against the
+SHA-256 in `game/recomp/`.
+
+```sh
+git clone --recursive <this repository>
+cd take_no_prisoners-recomp
+make linux      # build/bin/pc64-linux/take-no-prisoners
+make windows    # MinGW-w64 cross build, with the SDL DLLs
+make apk        # Android, arm64
+make distrib    # the release archives, in build/distrib/
+```
+
+## Running
+
+```sh
+./run-sdl.sh            # the Linux build
+./run-sdl-wine.sh       # the Windows build under Wine
+./run-orig-wine.sh      # the original tnp.exe under Wine, for comparison
+```
+
+The launchers run the game on `build/distrib/data`: the game directory as the game's
+installer makes it, with the movies and the CD's audio tracks as files. `make
+distrib-data` makes it from the image. The port writes into `build/run`.
+
+## License
+
+The code of this repository is under the MIT license, as its file headers say. SR-SDK
+and SR are under the MIT license as well: see `SR-SDK/LICENSE` and `SR-SDK/NOTICE.md`.
+SR is by Roman Pauer; this port stands on it.
+
+*Take No Prisoners* itself, its executable and its data belong to their owners and are not
+part of this repository.
