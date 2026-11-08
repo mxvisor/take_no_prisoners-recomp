@@ -47,11 +47,19 @@ No game data is included. The build and the game need your own copy of the game'
   frame rate, the gamepad, and the port's settings, saved at once in
   `take-no-prisoners.cfg`.
 
+## Mods
+
+By default the port looks and plays as the original. A mod is a key of
+`take-no-prisoners.cfg`, off by default:
+
+| Key | What it does |
+|---|---|
+| `Display_Additional_Resolutions` | "Choose Mode" (Options, Video Options, Video Modes) lists 1024×768 … 1600×1200 too, in 8 bits (the game's own renderer) and 16 bits (Direct3D) (`on`); also the panel's item "More resolutions", from the next start |
+
 ## Not done yet
 
 - Known bugs of the port, to be fixed one by one.
-- Modes above 800×600 and a higher internal resolution for the 3D mode (planned as mods,
-  off by default).
+- A higher internal resolution for the 3D mode (planned as a mod, off by default).
 - Network play: DirectPlay answers "unsupported".
 - The game's MIDI music option (off by default): no MIDI device yet.
 - No on-screen buttons on Android yet.

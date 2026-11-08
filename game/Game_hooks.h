@@ -33,6 +33,10 @@
 
 /* the game offers its Direct3D modes (IDirect3D from IDirectDraw), drawn with OpenGL (d3d_gl=yes in game.cfg) */
 #define GAME_DIRECT3D 1
+/* the game picks its display mode from DirectDraw's list in its menu: the panel's
+ * item of Display_Additional_Resolutions (modes above 800x600, a mod), which
+ * "Choose Mode" then keeps too (tnp_mode_listed, game/WinApi-game-impl.c) */
+#define GAME_WINAPI_ADDITIONAL_RESOLUTIONS 1
 
 /* the game's name in the port's messages */
 #define GAME_NAME "Take No Prisoners"

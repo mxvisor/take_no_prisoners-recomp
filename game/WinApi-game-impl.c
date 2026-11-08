@@ -64,3 +64,33 @@ void Game_WinStart(void)
     Winapi_RegistrySetString("HKLM\\SOFTWARE\\Microsoft\\DirectPlay\\Applications\\Take No Prisoners", "PakDirs",
                              (pakdirs != NULL) ? pakdirs : "tnp tnp.vpk");
 }
+
+#include "llasm_cpu.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* of Game_vars.h, which cannot be included next to WinApi-config.h */
+extern uint32_t Game_AdditionalResolutions;
+
+/* "Choose Mode" lists only the modes of DirectDraw's list 320 or 640 wide (800
+ * with bit 2 of their flags, 16 bits) and 200, 400 or 480 high (600 with bit 2):
+ * the comparisons at 0x444021...0x44405D. The helper takes their place: eax the
+ * width, edx the height ([esp+0x1C]), cl the flags; cl 2 if the mode is listed,
+ * 0 drops it (test cl, 2 at 0x44405F). With Display_Additional_Resolutions the
+ * modes above 800x600 pass too */
+void CCALL tnp_mode_listed(_cpu *cpu)
+{
+    uint32_t width = cpu->_eax, height = cpu->_edx, sixteen = cpu->_ecx & 2;
+    int listed_width, listed_height;
+
+    listed_width = (width == 320) || (width == 640) || ((width == 800) && sixteen);
+    listed_height = (height == 200) || (height == 400) || (height == 480) || ((height == 600) && sixteen);
+    if (Game_AdditionalResolutions && (width > 800) && (height > 600)) listed_width = listed_height = 1;
+    cpu->_ecx = (cpu->_ecx & ~0xFFu) | ((listed_width && listed_height) ? 2 : 0);
+}
+
+#ifdef __cplusplus
+}
+#endif
