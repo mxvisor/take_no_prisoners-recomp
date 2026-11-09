@@ -72,7 +72,7 @@ MinGW-w64 for Windows; the Android SDK and NDK for Android (see
 
 The recompiler reads `tnp.exe` from the CD (it is packed in the installer's `tnp.z`, which
 the build unpacks), so the image is needed for the build as well. Put it where `image=` of
-[`game/portable.cfg`](game/portable.cfg) points, beside the repository: `../iso/TNP.mds`
+[`game/distrib.cfg`](game/distrib.cfg) points, beside the repository: `../iso/TNP.mds`
 (an Alcohol 120% image, with its `.mdf`). The build checks the executable against the
 SHA-256 in `game/recomp/`.
 

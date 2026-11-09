@@ -45,7 +45,7 @@
  * started from; they are renamed in one step) */
 #define GAME_ENV(name) "TNP_" name
 
-/* a directory that tells the portable copy of the disc (build/dist/portable: the
+/* a directory that tells the distrib copy of the disc (build/dist/distrib: the
  * installed layout and AUDIO/ with the cue sheet of the tracks) */
 #define GAME_CD_MARKER "AUDIO"
 /* the volume of the disc: its label (for the copy in a directory) and serial number */
