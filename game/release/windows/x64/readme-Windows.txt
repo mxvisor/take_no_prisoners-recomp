@@ -12,7 +12,7 @@ Libraries
 
 The libraries the game needs are in this archive: SDL2.dll (sdl2-compat,
 which runs on SDL3.dll), SDL3.dll and SDL2_mixer.dll. Keep them beside
-take-no-prisoners.exe.
+take-no-prisoners-x64.exe.
 
 
 Installation
@@ -25,7 +25,7 @@ Put files from this archive into the installed game's directory
 2) copy the files from this archive into the game's directory
 3) put an image of the CD into the directory CD in the game's directory
    (see "The CD")
-4) run the game: take-no-prisoners.exe in the game's directory
+4) run the game: take-no-prisoners-x64.exe in the game's directory
 
 
 The CD

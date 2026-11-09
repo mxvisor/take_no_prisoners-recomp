@@ -27,7 +27,7 @@ Put files from this archive into the installed game's directory
 2) copy the files from this archive into the game's directory
 3) put an image of the CD into the directory CD in the game's directory
    (see "The CD")
-4) run the game: take-no-prisoners in the game's directory
+4) run the game: take-no-prisoners-x64 in the game's directory
 
 
 The CD

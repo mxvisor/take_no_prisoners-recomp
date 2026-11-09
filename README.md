@@ -79,7 +79,7 @@ SHA-256 in `game/recomp/`.
 ```sh
 git clone --recursive <this repository>
 cd take_no_prisoners-recomp
-make linux      # build/bin/pc64-linux/take-no-prisoners
+make linux      # build/bin/x64-linux/take-no-prisoners-x64
 make windows    # MinGW-w64 cross build, with the SDL DLLs
 make apk        # Android, arm64
 make distrib    # the release archives, in build/distrib/
