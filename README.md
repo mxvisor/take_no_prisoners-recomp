@@ -57,11 +57,12 @@ By default the port looks and plays as the original. A mod is a key of
 | Key | What it does |
 |---|---|
 | `Display_Additional_Resolutions` | "Choose Mode" (Options, Video Options, Video Modes) lists 1024×768 … 1600×1200 too, in 8 bits (the game's own renderer) and 16 bits (Direct3D) (`on`); also the panel's item "More resolutions", from the next start |
+| `Display_Antialiasing` | the edges of the 3D smoothed in the 3D modes (multisampling: `on`, 2, 4, 8); also the panel's item "Antialiasing" |
+| `Display_Shader` | a filter of the whole picture: `smooth`, `pixelart`, `scanlines`, `crt`; also the panel's item "Filter" |
 
 ## Not done yet
 
 - Known bugs of the port, to be fixed one by one.
-- A higher internal resolution for the 3D mode (planned as a mod, off by default).
 - Network play: DirectPlay answers "unsupported".
 - No on-screen buttons on Android yet.
 
