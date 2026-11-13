@@ -22,7 +22,7 @@ No game data is included. The build and the game need your own copy of the game'
 | Executable | `tnp.exe`, a PE32 GUI program: Microsoft Visual C++ |
 | Graphics | DirectDraw, software modes (ModeX, Filtered, Emulated, Windowed); a "3D Mode" on Direct3D (`IDirect3D`, version 1) |
 | Sound | DirectSound |
-| Music | the CD's audio tracks |
+| Music | the CD's audio tracks, or MIDI (winmm's MIDI stream) |
 | Movies | AVI (Video for Windows: `AVIFIL32`, `MSVFW32`) |
 | Input | DirectInput: keyboard, mouse |
 | Network | DirectPlay, WinSock |
@@ -33,15 +33,17 @@ No game data is included. The build and the game need your own copy of the game'
   intermediate language. SR-SDK lowers it to LLVM IR, and LLVM compiles it for x86-64 and
   arm64.
 - **Win32 runtime** (SR-SDK `runtime/win32`): the windows and messages, the files, the
-  registry, the CD drive and its volume, DirectDraw, DirectSound, DirectInput, and the AVI
-  movies (the AVI file and video decompressor interfaces).
+  registry, the CD drive and its volume, DirectDraw, DirectSound, DirectInput, the AVI
+  movies (the AVI file and video decompressor interfaces), and the MIDI stream, played by
+  a software synthesizer (TinySoundFont) with a General MIDI bank, `game/install/soundfont.sf2`
+  (a trimmed FluidR3_GM).
 - **Direct3D** (SR-SDK `WinApi-d3d.c`, `d3d_gl=yes`): the game's 3D modes, offered in its
   "Choose Mode" list, are drawn with OpenGL (OpenGL ES 3 on Android).
 
 ## What works
 
 - The game starts, shows its movies and menus, and plays in its software and its 3D
-  modes, with sound and CD music.
+  modes, with sound and its music, from the CD or MIDI.
 - Linux (x86-64, arm64), Windows (x86-64; it also runs under Wine); Android (arm64) builds.
 - The port's panel (F12): the size of the picture, the window or the full screen, the
   frame rate, the gamepad, and the port's settings, saved at once in
@@ -61,7 +63,6 @@ By default the port looks and plays as the original. A mod is a key of
 - Known bugs of the port, to be fixed one by one.
 - A higher internal resolution for the 3D mode (planned as a mod, off by default).
 - Network play: DirectPlay answers "unsupported".
-- The game's MIDI music option (off by default): no MIDI device yet.
 - No on-screen buttons on Android yet.
 
 ## Building
@@ -101,7 +102,9 @@ distrib-data` makes it from the image. The port writes into `build/run`.
 
 The code of this repository is under the MIT license, as its file headers say. SR-SDK
 and SR are under the MIT license as well: see `SR-SDK/LICENSE` and `SR-SDK/NOTICE.md`.
-SR is by Roman Pauer; this port stands on it.
+SR is by Roman Pauer; this port stands on it. The sound bank of the MIDI music,
+`game/install/soundfont.sf2`, is FluidR3_GM by Frank Wen, under the MIT license
+(`game/install/soundfont.LICENSE`).
 
 *Take No Prisoners* itself, its executable and its data belong to their owners and are not
 part of this repository.
