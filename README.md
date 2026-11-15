@@ -48,12 +48,15 @@ No game data is included. The build and the game need your own copy of the game'
 - The game starts, shows its movies and menus, and plays in its software and its 3D
   modes, with sound and its music, from the CD or MIDI.
 - Linux (x86-64, arm64), Windows (x86-64; it also runs under Wine); Android (arm64) builds,
-  with on-screen buttons: walking under the left thumb, the fight under the right one.
+  with on-screen buttons: walking under the left thumb, the fight under the right one. The
+  on-screen buttons of Android are a prototype: their layout is not final yet.
 - The port's panel (F12): the size of the picture, the window or the full screen, the
   frame rate, the gamepad, and the port's settings, saved at once in
   `take-no-prisoners.cfg`.
 
-![The port's panel (F12) over the first level](docs/panel.jpg)
+![The port's panel (F12) over a fight of the game's demo, in Direct3D at 1024x768](docs/panel.jpg)
+
+![The first level on an Android phone, with the port's on-screen buttons (a prototype)](docs/android.jpg)
 
 ## Mods
 
@@ -65,6 +68,8 @@ By default the port looks and plays as the original. A mod is a key of
 | `Display_Additional_Resolutions` | "Choose Mode" (Options, Video Options, Video Modes) lists 1024×768 … 1600×1200 too, in 8 bits (the game's own renderer) and 16 bits (Direct3D) (`on`); also the panel's item "More resolutions", from the next start |
 | `Display_Antialiasing` | the edges of the 3D smoothed in the 3D modes (multisampling: `on`, 2, 4, 8); also the panel's item "Antialiasing" |
 | `Display_Shader` | a filter of the whole picture: `smooth`, `pixelart`, `scanlines`, `crt`; also the panel's item "Filter" |
+
+!["Choose Mode" with Display_Additional_Resolutions: the game's own modes and the d3d ones up to 1600x1200](docs/modes.jpg)
 
 ## Not done yet
 
