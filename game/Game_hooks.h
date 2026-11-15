@@ -55,12 +55,18 @@
 /* files that tell the game directory */
 #define GAME_DATA_MARKERS "TNP.VPK", "tnp.cfg"
 
+/* the on-screen gamepad of the Android build (game/Game_touchlayout.h) */
+#define GAME_WINAPI_TOUCH_GAMEPAD 1
+/* a tap between the buttons is no click: the mouse's button would fire */
+#define GAME_WINAPI_TOUCHPAD_TAP 0
+
 /* the Win32 layer (SR-SDK runtime/win32/winapi): the game reads its keys through
- * the BIOS queue and DirectInput, so the message pump must not deliver them too;
- * its current directory starts on the CD; the "movies not found" check is
- * answered Yes, so that a run without the movies goes on */
+ * DirectInput, all but Ctrl and Pause (its table of DirectInput's keys has none for
+ * them): those come from its window's WM_KEYDOWN and WM_KEYUP (VK_CONTROL is its
+ * key CTRL, Fire), so the message pump delivers the keys (GAME_WINAPI_KEY_MESSAGES,
+ * default 1); its current directory starts on the CD; the "movies not found" check
+ * is answered Yes, so that a run without the movies goes on */
 #include <string.h>
-#define GAME_WINAPI_KEY_MESSAGES 0
 #define GAME_WINAPI_START_DIRECTORY "D:\\"
 #define GAME_WINAPI_MESSAGEBOX_ANSWER(text, caption) \
     (((text) != NULL && strstr((text), "movies were not found") != NULL) ? 6 /* IDYES */ : \

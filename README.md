@@ -47,7 +47,8 @@ No game data is included. The build and the game need your own copy of the game'
 
 - The game starts, shows its movies and menus, and plays in its software and its 3D
   modes, with sound and its music, from the CD or MIDI.
-- Linux (x86-64, arm64), Windows (x86-64; it also runs under Wine); Android (arm64) builds.
+- Linux (x86-64, arm64), Windows (x86-64; it also runs under Wine); Android (arm64) builds,
+  with on-screen buttons: walking under the left thumb, the fight under the right one.
 - The port's panel (F12): the size of the picture, the window or the full screen, the
   frame rate, the gamepad, and the port's settings, saved at once in
   `take-no-prisoners.cfg`.
@@ -69,7 +70,6 @@ By default the port looks and plays as the original. A mod is a key of
 
 - Known bugs of the port, to be fixed one by one.
 - Network play: DirectPlay answers "unsupported".
-- No on-screen buttons on Android yet.
 
 ## Building
 
