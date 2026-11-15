@@ -4,11 +4,13 @@ A native port of the Windows game *Take No Prisoners* to Linux, Windows and Andr
 original `tnp.exe` is statically recompiled with [SR](https://github.com/M-HT/SR): every
 instruction of the game becomes native code, and the game runs its own logic as it did in
 Windows. What Windows and DirectX gave it comes from the port's runtime,
-[SR-SDK](SR-SDK/README.md), on SDL2 and OpenGL.
+[SR-SDK](https://github.com/mxvisor/SR-SDK), on SDL2 and OpenGL.
 
 The port is a work in progress: the game starts and plays, with known bugs.
 
 No game data is included. The build and the game need your own copy of the game's CD.
+
+![The start of the first level, in the 3D mode](docs/level.jpg)
 
 ## The original
 
@@ -35,8 +37,9 @@ No game data is included. The build and the game need your own copy of the game'
 - **Win32 runtime** (SR-SDK `runtime/win32`): the windows and messages, the files, the
   registry, the CD drive and its volume, DirectDraw, DirectSound, DirectInput, the AVI
   movies (the AVI file and video decompressor interfaces), and the MIDI stream, played by
-  a software synthesizer (TinySoundFont) with a General MIDI bank, `game/install/soundfont.sf2`
-  (a trimmed FluidR3_GM).
+  a software synthesizer (TinySoundFont) with a General MIDI bank, `soundfont.sf2` of the
+  game directory: the build cuts FluidR3_GM, installed on its system, to the presets of the
+  game's music (`soundfont=` of `game/distrib.cfg`).
 - **Direct3D** (SR-SDK `WinApi-d3d.c`, `d3d_gl=yes`): the game's 3D modes, offered in its
   "Choose Mode" list, are drawn with OpenGL (OpenGL ES 3 on Android).
 
@@ -48,6 +51,8 @@ No game data is included. The build and the game need your own copy of the game'
 - The port's panel (F12): the size of the picture, the window or the full screen, the
   frame rate, the gamepad, and the port's settings, saved at once in
   `take-no-prisoners.cfg`.
+
+![The port's panel (F12) over the first level](docs/panel.jpg)
 
 ## Mods
 
@@ -69,8 +74,8 @@ By default the port looks and plays as the original. A mod is a key of
 ## Building
 
 Requirements: Python 3, SCons, GCC or Clang, LLVM's `opt` and `llc`, SDL2 and SDL2_mixer;
-MinGW-w64 for Windows; the Android SDK and NDK for Android (see
-[SR-SDK's README](SR-SDK/README.md#requirements)).
+FluidR3_GM, the package `fluid-soundfont-gm` (`soundfont-fluid` on Arch), for the music; MinGW-w64 for Windows; the Android SDK and NDK for Android (see
+[SR-SDK's README](https://github.com/mxvisor/SR-SDK#requirements)).
 
 The recompiler reads `tnp.exe` from the CD (it is packed in the installer's `tnp.z`, which
 the build unpacks), so the image is needed for the build as well. Put it where `image=` of
@@ -79,12 +84,13 @@ the build unpacks), so the image is needed for the build as well. Put it where `
 SHA-256 in `game/recomp/`.
 
 ```sh
-git clone --recursive <this repository>
+git clone --recursive https://github.com/mxvisor/take_no_prisoners-recomp.git
 cd take_no_prisoners-recomp
 make linux      # build/bin/x64-linux/take-no-prisoners-x64
 make windows    # MinGW-w64 cross build, with the SDL DLLs
 make apk        # Android, arm64
-make distrib    # the release archives, in build/distrib/
+make distrib    # the archive with the game directory, in build/distrib/ (your own copy: it holds the game's files)
+make release    # the program alone, without the game's files, for your own installed game: build/distrib/take-no-prisoners-x64-port.zip
 ```
 
 ## Running
@@ -101,11 +107,11 @@ distrib-data` makes it from the image. The port writes into `build/run`.
 
 ## License
 
-The code of this repository is under the MIT license, as its file headers say. SR-SDK
+The code of this repository is under the MIT license: see [`LICENSE`](LICENSE). SR-SDK
 and SR are under the MIT license as well: see `SR-SDK/LICENSE` and `SR-SDK/NOTICE.md`.
-SR is by Roman Pauer; this port stands on it. The sound bank of the MIDI music,
-`game/install/soundfont.sf2`, is FluidR3_GM by Frank Wen, under the MIT license
-(`game/install/soundfont.LICENSE`).
+SR is by Roman Pauer; this port stands on it. The sound bank of the MIDI music, which the
+build makes, is FluidR3_GM by Frank Wen, under the MIT license (`soundfont.LICENSE`
+beside it).
 
 *Take No Prisoners* itself, its executable and its data belong to their owners and are not
 part of this repository.
