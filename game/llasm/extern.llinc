@@ -16,6 +16,10 @@
 ;;
 
 funcv tnp_mode_listed $
+extern tnp_wide_aspect
+funcv tnp_wide_projection
+extern tnp_frustum_h
+extern tnp_frustum_v
 
 ; Generated from TNP import table - complete list of 186 imports
 define AdjustWindowRectEx AdjustWindowRectEx_asm2c
@@ -226,3 +230,6 @@ define ws2_32.WSAStartup                ws2_32.WSAStartup_asm2c
 define DirectPlayCreate DirectPlayCreate_asm2c
 define DirectPlayEnumerateA DirectPlayEnumerateA_asm2c
 define DirectPlayLobbyCreateA DirectPlayLobbyCreateA_asm2c
+func tnp_movie_width width, height
+funcv tnp_movie_lock sp, width, height, eight
+func tnp_movie_size game_height, sp, width, height

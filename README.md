@@ -68,8 +68,13 @@ By default the port looks and plays as the original. A mod is a key of
 | `Display_Additional_Resolutions` | "Choose Mode" (Options, Video Options, Video Modes) lists 1024×768 … 1600×1200 too, in 8 bits (the game's own renderer) and 16 bits (Direct3D) (`on`); also the panel's item "More resolutions", from the next start |
 | `Display_Antialiasing` | the edges of the 3D smoothed in the 3D modes (multisampling: `on`, 2, 4, 8); also the panel's item "Antialiasing" |
 | `Display_Shader` | a filter of the whole picture: `smooth`, `pixelart`, `scanlines`, `crt`; also the panel's item "Filter" |
+| `Display_Widescreen` | "Choose Mode" lists the 16:9 and 16:10 modes too, 854×480 … 1920×1200, in 8 and 16 bits (`on`; also the panel's item "Widescreen (next start)"): the view is wider with square pixels, the HUD at the edges, the movies in their own proportions |
 
 !["Choose Mode" with Display_Additional_Resolutions: the game's own modes and the d3d ones up to 1600x1200](docs/modes.jpg)
+
+![The same place in 4:3, 16:10 and 16:9 with Display_Widescreen](docs/widescreen.gif)
+
+*Display_Widescreen: the 3D mode in 1280×960, 1280×800 and 1280×720.*
 
 ## Not done yet
 

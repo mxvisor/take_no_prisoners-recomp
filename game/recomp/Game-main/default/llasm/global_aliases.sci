@@ -1,1 +1,4 @@
 loc_4B0920,main_
+loc_6B82A8,tnp_proj_x
+loc_6B8388,tnp_proj_y
+loc_6B82B0,tnp_proj_max

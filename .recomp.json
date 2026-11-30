@@ -1,0 +1,22 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Take No Prisoners",
+  "wikidata": "Q3284431",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "status": "in-progress",
+  "targets": ["Windows", "Linux", "Android"],
+  "toolchain": ["SR", "SR-SDK"],
+  "approach": "tnp.exe (Windows 95) statically recompiled with SR to llasm and compiled by LLVM; Direct3D is drawn with OpenGL, DirectDraw, DirectSound, DirectInput, the AVI movies, the MIDI music and the Win32 API come from SR-SDK's runtime on SDL2",
+  "original": {
+    "revision": "Windows 95 CD-ROM, 1997",
+    "sha1": "42eb3c386647b195cc44e8240d5b390076ae1ef3"
+  },
+  "maintainers": [
+    {"name": "mxvisor", "link": "https://github.com/mxvisor"}
+  ],
+  "links": [
+    {"label": "SR, the static recompiler", "url": "https://github.com/M-HT/SR"}
+  ],
+  "notes": "The sha1 is of tnp.exe as the game's installer unpacks it from the CD (PROGRAM/tnp.z). The port needs your own copy of the CD."
+}

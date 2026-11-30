@@ -37,6 +37,8 @@
  * item of Display_Additional_Resolutions (modes above 800x600, a mod), which
  * "Choose Mode" then keeps too (tnp_mode_listed, game/WinApi-game-impl.c) */
 #define GAME_WINAPI_ADDITIONAL_RESOLUTIONS 1
+/* the mod "Widescreen": with Display_Widescreen=on the 16:9 and 16:10 modes in the list (and in "Choose Mode") */
+#define GAME_WINAPI_WIDESCREEN 1
 
 /* the game's name in the port's messages */
 #define GAME_NAME "Take No Prisoners"
