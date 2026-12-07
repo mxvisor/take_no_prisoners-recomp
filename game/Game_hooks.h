@@ -57,8 +57,6 @@
 /* files that tell the game directory */
 #define GAME_DATA_MARKERS "TNP.VPK", "tnp.cfg"
 
-/* the on-screen gamepad of the Android build (game/Game_touchlayout.h) */
-#define GAME_WINAPI_TOUCH_GAMEPAD 1
 /* a tap between the buttons is no click: the mouse's button would fire */
 #define GAME_WINAPI_TOUCHPAD_TAP 0
 
