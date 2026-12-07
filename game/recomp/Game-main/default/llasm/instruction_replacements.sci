@@ -1,4 +1,3 @@
-loc_4B13ED,7,;jmp dword [eax*4+0x4b1400]|mov tmp1, loc_4B1410|mov tmp2, loc_4B143C|cmoveq eax, 0x2, tmp1, tmp2, tmp1|mov tmp2, loc_4B1460|cmoveq eax, 0x3, tmp1, tmp2, tmp1|tcall tmp1|endp
 loc_444021,62,;cmp eax, 0x140 ... jnz loc_4440BD: the modes of "Choose Mode" (cl 2: listed, for the test cl, 2 that follows), above 800x600 too with Display_Additional_Resolutions|add tmpadr, esp, 28|load edx, tmpadr, 1|call tnp_mode_listed $
 loc_40C113,1,;fsub qword [loc_4E40E0]: the display modes kept besides 4:3 (the 1.6 of 16:10), 16:9 with Display_Widescreen (tnp_wide_aspect)|mov tmpadr, tnp_wide_aspect|load tmp1, tmpadr, 4|add tmp3, tmpadr, 4|load tmp2, tmp3, 4|FSUB_DOUBLE tmp1, tmp2
 loc_484781,1,;fld dword [loc_6B82A8]: the projection of the 3D view; with Display_Widescreen square pixels in a 16:9 mode (tnp_wide_projection)|call tnp_wide_projection|load tmp1, loc_6B82A8, 4|FLD_FLOAT tmp1
